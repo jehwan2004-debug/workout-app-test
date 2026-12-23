@@ -25,17 +25,20 @@
       --text-muted: #64748B;
       --sky: #38BDF8;
       --sky-dim: rgba(56, 189, 248, 0.14);
-      --sky-border: rgba(56, 189, 248, 0.35);
+      --sky-border: rgba(56, 189, 248, 0.36);
       --mint: #10B981;
       --mint-dim: rgba(16, 185, 129, 0.14);
       --mint-border: rgba(16, 185, 129, 0.38);
       --amber: #F59E0B;
       --amber-dim: rgba(245, 158, 11, 0.14);
-      --amber-border: rgba(245, 158, 11, 0.35);
+      --amber-border: rgba(245, 158, 11, 0.36);
       --rose: #FB7185;
       --rose-dim: rgba(251, 113, 133, 0.14);
+      --rose-border: rgba(251, 113, 133, 0.38);
       --indigo: #818CF8;
       --indigo-dim: rgba(129, 140, 248, 0.15);
+      --violet: #A78BFA;
+      --violet-dim: rgba(167, 139, 250, 0.15);
       --radius: 16px;
       --radius-sm: 11px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -73,7 +76,18 @@
       display: flex;
       flex-direction: column;
       position: relative;
-      padding-bottom: calc(148px + var(--safe-bottom));
+      padding-bottom: calc(152px + var(--safe-bottom));
+    }
+
+    .ic {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ic svg {
+      display: block;
     }
 
     /* Header */
@@ -85,17 +99,18 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: calc(12px + var(--safe-top)) 16px 12px;
+      padding: calc(11px + var(--safe-top)) 14px 11px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .brand-icon {
@@ -107,36 +122,41 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 15px;
       color: #04101D;
       flex-shrink: 0;
-      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25);
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.22);
     }
 
     .brand-title {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       letter-spacing: -0.02em;
+      white-space: nowrap;
     }
 
     .brand-sub {
       font-size: 11px;
       color: var(--text-dim);
+      white-space: nowrap;
     }
 
     .wake-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      min-height: 38px;
-      padding: 6px 12px;
+      min-height: 36px;
+      padding: 6px 11px;
       border-radius: 999px;
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--text-dim);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: all 0.18s ease;
     }
 
@@ -167,7 +187,7 @@
     /* Horizontal Routine Picker */
     .routine-strip {
       display: flex;
-      gap: 9px;
+      gap: 8px;
       overflow-x: auto;
       padding: 2px 2px 10px;
       margin: 0 -2px 8px;
@@ -177,13 +197,14 @@
 
     .routine-card {
       flex: 0 0 auto;
-      min-width: 122px;
-      padding: 11px 12px;
+      min-width: 118px;
+      padding: 10px 12px;
       border-radius: 14px;
       background: var(--surface);
       border: 1.5px solid var(--border);
       color: var(--text);
       text-align: left;
+      font-family: inherit;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -195,15 +216,15 @@
     .routine-card:active { transform: scale(0.98); }
 
     .routine-card.selected {
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.15), rgba(15, 23, 42, 0.95));
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.15), rgba(15, 23, 42, 0.96));
       border-color: var(--sky);
-      box-shadow: 0 4px 18px rgba(56, 189, 248, 0.14);
+      box-shadow: 0 4px 18px rgba(56, 189, 248, 0.13);
     }
 
     .routine-card.cardio-only.selected {
-      background: linear-gradient(180deg, rgba(16, 185, 129, 0.17), rgba(15, 23, 42, 0.95));
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.16), rgba(15, 23, 42, 0.96));
       border-color: var(--mint);
-      box-shadow: 0 4px 18px rgba(16, 185, 129, 0.15);
+      box-shadow: 0 4px 18px rgba(16, 185, 129, 0.14);
     }
 
     .routine-card-top {
@@ -232,7 +253,7 @@
     }
 
     .routine-name {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       letter-spacing: -0.02em;
       white-space: nowrap;
@@ -256,14 +277,14 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 13px;
-      padding: 10px 10px;
+      padding: 10px 8px;
       text-align: center;
     }
 
     .stat-label {
       font-size: 11px;
       color: var(--text-dim);
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .stat-val {
@@ -274,6 +295,7 @@
     }
     .stat-val.sky { color: var(--sky); }
     .stat-val.mint { color: var(--mint); }
+    .stat-val.amber { color: var(--amber); }
 
     /* Notice Banner */
     .notice-banner {
@@ -285,8 +307,14 @@
       font-size: 12.5px;
       margin-bottom: 12px;
       display: flex;
-      gap: 8px;
+      gap: 9px;
       align-items: flex-start;
+      line-height: 1.5;
+    }
+
+    .notice-banner .ic {
+      color: var(--amber);
+      margin-top: 2px;
     }
 
     /* Exercise Card */
@@ -294,7 +322,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 13px 12px;
       margin-bottom: 12px;
     }
 
@@ -308,7 +336,7 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
     }
 
     .ex-title-wrap {
@@ -324,39 +352,40 @@
     }
 
     .ex-idx {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       color: var(--sky);
       background: var(--sky-dim);
       padding: 2px 7px;
       border-radius: 6px;
+      font-variant-numeric: tabular-nums;
     }
 
     .ex-name {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
 
     .onearm-chip {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
-      color: #C4B5FD;
-      background: rgba(139, 92, 246, 0.18);
-      border: 1px solid rgba(139, 92, 246, 0.35);
+      color: #DDD6FE;
+      background: var(--violet-dim);
+      border: 1px solid rgba(167, 139, 250, 0.35);
       padding: 2px 6px;
       border-radius: 6px;
     }
 
     .ex-actions {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       align-items: center;
       flex-shrink: 0;
     }
 
     .chip-btn {
-      min-height: 32px;
+      min-height: 30px;
       padding: 4px 9px;
       border-radius: 8px;
       border: 1px solid var(--border-strong);
@@ -364,7 +393,11 @@
       color: var(--text-dim);
       font-size: 11.5px;
       font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .chip-btn.alt-btn {
@@ -387,6 +420,13 @@
       gap: 8px;
     }
 
+    .cue-text {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      line-height: 1.48;
+    }
+
     .cue-edit-input {
       width: 100%;
       background: var(--bg);
@@ -398,19 +438,30 @@
       font-family: inherit;
     }
 
-    /* Set Rows */
+    /* Set Rows - Units in column header for spacious numeric inputs */
+    .set-col-labels {
+      display: grid;
+      grid-template-columns: 48px 1fr 1fr 42px;
+      gap: 6px;
+      padding: 0 6px 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
     .set-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
     .set-row {
       display: grid;
-      grid-template-columns: 52px 1fr 1fr 44px;
+      grid-template-columns: 48px 1fr 1fr 42px;
       align-items: center;
       gap: 6px;
-      padding: 7px 8px;
+      padding: 6px;
       border-radius: 12px;
       background: var(--surface-2);
       border: 1px solid transparent;
@@ -431,7 +482,7 @@
       font-size: 11px;
       font-weight: 700;
       text-align: center;
-      padding: 4px 4px;
+      padding: 5px 2px;
       border-radius: 7px;
       white-space: nowrap;
     }
@@ -442,14 +493,15 @@
     .tag-backoff { background: rgba(148, 163, 184, 0.16); color: #CBD5E1; }
 
     .stepper {
-      display: flex;
+      display: grid;
+      grid-template-columns: 30px 1fr 30px;
       align-items: center;
-      justify-content: space-between;
       background: var(--bg);
       border: 1px solid var(--border-strong);
       border-radius: 10px;
       padding: 2px;
       height: 40px;
+      min-width: 0;
     }
 
     .step-btn {
@@ -465,36 +517,30 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      padding: 0;
     }
 
     .step-btn:active { background: var(--sky); color: #04101D; }
 
-    .step-input-wrap {
-      display: flex;
-      align-items: baseline;
-      justify-content: center;
-      gap: 2px;
-      flex: 1;
-      min-width: 0;
-    }
-
     .step-input {
-      width: 40px;
+      width: 100%;
+      min-width: 0;
       background: transparent;
       border: none;
       color: var(--text);
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       text-align: center;
       font-variant-numeric: tabular-nums;
-      padding: 0;
+      padding: 0 2px;
       outline: none;
+      -moz-appearance: textfield;
     }
 
-    .step-unit {
-      font-size: 10.5px;
-      color: var(--text-muted);
+    .step-input::-webkit-outer-spin-button,
+    .step-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
     }
 
     .check-btn {
@@ -503,9 +549,7 @@
       border-radius: 10px;
       border: 1.5px solid var(--border-strong);
       background: var(--bg);
-      color: var(--text-muted);
-      font-size: 18px;
-      font-weight: 800;
+      color: transparent;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -523,16 +567,6 @@
       background: var(--amber);
       border-color: var(--amber);
       color: #1F1202;
-    }
-
-    .set-col-labels {
-      display: grid;
-      grid-template-columns: 52px 1fr 1fr 44px;
-      gap: 6px;
-      padding: 0 8px 4px;
-      font-size: 11px;
-      color: var(--text-muted);
-      text-align: center;
     }
 
     /* Cardio Section */
@@ -553,12 +587,12 @@
     }
 
     .cardio-title {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--mint);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
 
     .cardio-summary-pill {
@@ -575,8 +609,8 @@
 
     .toggle-switch {
       position: relative;
-      width: 48px;
-      height: 28px;
+      width: 46px;
+      height: 26px;
       border-radius: 999px;
       background: var(--surface-3);
       border: 1px solid var(--border-strong);
@@ -592,8 +626,8 @@
 
     .toggle-knob {
       position: absolute;
-      top: 3px;
-      left: 3px;
+      top: 2px;
+      left: 2px;
       width: 20px;
       height: 20px;
       border-radius: 50%;
@@ -647,7 +681,8 @@
     }
 
     .mini-stepper {
-      display: flex;
+      display: grid;
+      grid-template-columns: 26px 1fr 26px;
       align-items: center;
       background: var(--bg);
       border: 1px solid var(--border-strong);
@@ -666,6 +701,7 @@
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
+      padding: 0;
     }
 
     .mini-stepper button:active {
@@ -684,22 +720,23 @@
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       outline: none;
+      padding: 0;
     }
 
-    /* Primary & Secondary Buttons */
+    /* Buttons */
     .btn {
       width: 100%;
-      min-height: 48px;
-      border-radius: 14px;
+      min-height: 46px;
+      border-radius: 13px;
       border: none;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       transition: transform 0.1s, opacity 0.15s;
     }
 
@@ -708,7 +745,7 @@
     .btn-primary {
       background: linear-gradient(135deg, #0EA5E9, #38BDF8);
       color: #04101D;
-      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.25);
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.22);
     }
 
     .btn-mint {
@@ -719,17 +756,25 @@
       font-size: 13.5px;
     }
 
+    .btn-sky-soft {
+      background: var(--sky-dim);
+      border: 1px solid var(--sky-border);
+      color: var(--sky);
+      min-height: 42px;
+      font-size: 13.5px;
+    }
+
     .btn-secondary {
       background: var(--surface-2);
       border: 1px solid var(--border-strong);
       color: var(--text);
-      min-height: 44px;
-      font-size: 14px;
+      min-height: 42px;
+      font-size: 13.5px;
     }
 
     .btn-danger {
       background: var(--rose-dim);
-      border: 1px solid rgba(251, 113, 133, 0.35);
+      border: 1px solid var(--rose-border);
       color: var(--rose);
       min-height: 42px;
       font-size: 13.5px;
@@ -747,9 +792,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      padding: 0;
     }
 
-    /* Bottom Dock: Rest Timer + Nav */
+    .icon-sm-btn.danger {
+      color: var(--rose);
+    }
+
+    /* Bottom Dock: Rest Timer + 5-Tab Nav */
     .bottom-dock {
       position: fixed;
       bottom: 0;
@@ -798,15 +848,16 @@
       border: 1px solid var(--border-strong);
       background: var(--surface-2);
       color: var(--text);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
+      font-family: inherit;
       cursor: pointer;
     }
 
     .timer-chip.onearm {
-      border-color: rgba(139, 92, 246, 0.45);
+      border-color: rgba(167, 139, 250, 0.45);
       color: #DDD6FE;
-      background: rgba(139, 92, 246, 0.14);
+      background: var(--violet-dim);
     }
 
     .timer-chip:active { background: var(--sky); color: #04101D; }
@@ -820,11 +871,11 @@
     }
 
     .timer-clock {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       color: var(--sky);
       font-variant-numeric: tabular-nums;
-      min-width: 68px;
+      min-width: 64px;
     }
 
     .timer-clock.done {
@@ -833,32 +884,33 @@
 
     .timer-ctrl-group {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       align-items: center;
     }
 
     .timer-ctrl {
       height: 34px;
-      padding: 0 10px;
+      padding: 0 9px;
       border-radius: 9px;
       border: 1px solid var(--border-strong);
       background: var(--surface-2);
       color: var(--text);
       font-size: 12px;
       font-weight: 700;
+      font-family: inherit;
       cursor: pointer;
     }
 
     .timer-ctrl.stop {
-      border-color: rgba(251, 113, 133, 0.4);
+      border-color: var(--rose-border);
       color: var(--rose);
       background: var(--rose-dim);
     }
 
     .bottom-nav {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      height: 58px;
+      grid-template-columns: repeat(5, 1fr);
+      height: 60px;
     }
 
     .nav-item {
@@ -869,23 +921,20 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      font-size: 11px;
+      gap: 4px;
+      font-size: 10.5px;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
+      padding: 4px 2px;
+      transition: color 0.15s ease;
     }
 
     .nav-item.active {
       color: var(--sky);
     }
 
-    .nav-icon {
-      font-size: 19px;
-      line-height: 1;
-    }
-
-    /* Calendar & History Tab */
+    /* Cards & Sections */
     .section-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -895,12 +944,19 @@
     }
 
     .section-title {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       margin: 0 0 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-title-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
     }
 
     .week-grid {
@@ -909,6 +965,44 @@
       gap: 8px;
     }
 
+    /* Segmented Controls */
+    .seg-bar {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .seg-bar.compact {
+      background: var(--bg);
+      margin-bottom: 10px;
+    }
+
+    .seg-btn {
+      min-height: 34px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-dim);
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--sky-dim);
+      color: var(--sky);
+      box-shadow: inset 0 0 0 1px var(--sky-border);
+    }
+
+    /* Calendar */
     .cal-header {
       display: flex;
       justify-content: space-between;
@@ -917,7 +1011,7 @@
     }
 
     .cal-month {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
     }
 
@@ -949,6 +1043,7 @@
       gap: 4px;
       font-size: 13px;
       font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
       padding: 2px;
     }
@@ -1010,7 +1105,7 @@
     .log-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
       margin-bottom: 8px;
     }
@@ -1018,6 +1113,23 @@
     .log-title {
       font-size: 14.5px;
       font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pr-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--amber-dim);
+      border: 1px solid var(--amber-border);
+      color: #FCD34D;
     }
 
     .tag-wrap {
@@ -1040,7 +1152,7 @@
     .status-chip.pain {
       background: var(--rose-dim);
       color: #FDA4AF;
-      border-color: rgba(251, 113, 133, 0.38);
+      border-color: var(--rose-border);
     }
 
     .status-chip.good {
@@ -1051,15 +1163,181 @@
 
     .journal-box {
       background: var(--bg);
-      border-radius: 10px;
-      padding: 9px 11px;
+      border-left: 2.5px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 11px;
       font-size: 13px;
       color: #E2E8F0;
-      margin-top: 6px;
+      margin-top: 8px;
       white-space: pre-wrap;
     }
 
-    /* Editor Form */
+    /* Analytics Specific */
+    .chart-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px 6px;
+      margin-top: 8px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .delta-pos { color: var(--mint); font-weight: 700; }
+    .delta-neg { color: var(--rose); font-weight: 700; }
+    .delta-flat { color: var(--text-dim); font-weight: 600; }
+
+    .pr-grid-main {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pr-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px 11px;
+    }
+
+    .pr-card-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pr-card-main {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--sky);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pr-card-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pr-list-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .pr-list-row:last-child { border-bottom: none; }
+
+    .balance-row {
+      margin-bottom: 10px;
+    }
+
+    .balance-row:last-child { margin-bottom: 0; }
+
+    .balance-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12.5px;
+      margin-bottom: 5px;
+    }
+
+    .balance-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .balance-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0284C7, #38BDF8);
+    }
+
+    .balance-fill.low {
+      background: linear-gradient(90deg, #D97706, #F59E0B);
+    }
+
+    /* AI Patch Preview Box */
+    .diff-box {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .diff-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--sky-dim);
+      border: 1px solid var(--sky-border);
+      color: var(--sky);
+    }
+
+    .diff-badge.replace {
+      background: var(--amber-dim);
+      border-color: var(--amber-border);
+      color: #FCD34D;
+    }
+
+    .diff-badge.cardio {
+      background: var(--mint-dim);
+      border-color: var(--mint-border);
+      color: #6EE7B7;
+    }
+
+    .diff-line {
+      font-size: 12.5px;
+      padding: 4px 0;
+      line-height: 1.45;
+      color: #CBD5E1;
+    }
+
+    .diff-add { color: #6EE7B7; }
+    .diff-rem { color: #FDA4AF; }
+    .diff-mod { color: #7DD3FC; }
+    .diff-warn {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--amber-dim);
+      border: 1px solid var(--amber-border);
+      color: #FDE68A;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .error-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--rose-dim);
+      border: 1px solid var(--rose-border);
+      color: #FECDD3;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    /* Form Controls */
     .form-group {
       margin-bottom: 10px;
     }
@@ -1089,8 +1367,15 @@
     }
 
     .textarea-input {
-      min-height: 76px;
+      min-height: 82px;
       resize: vertical;
+    }
+
+    .code-textarea {
+      min-height: 126px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.45;
     }
 
     .editor-set-row {
@@ -1131,21 +1416,23 @@
       margin: 0 auto 14px;
     }
 
+    /* Condition 1~5 Numeric Scale */
     .cond-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .cond-btn {
-      padding: 9px 4px;
+      padding: 10px 4px;
       border-radius: 11px;
       border: 1px solid var(--border-strong);
       background: var(--surface-2);
       color: var(--text-dim);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -1153,9 +1440,21 @@
       gap: 4px;
     }
 
+    .cond-num {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
     .cond-btn.selected {
       border-color: var(--sky);
       background: var(--sky-dim);
+      color: var(--sky);
+    }
+
+    .cond-btn.selected .cond-num {
       color: var(--sky);
     }
 
@@ -1167,6 +1466,7 @@
       color: var(--text-dim);
       font-size: 12px;
       font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
     }
 
@@ -1195,9 +1495,11 @@
       padding: 10px 18px;
       border-radius: 999px;
       z-index: 80;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
       opacity: 0;
       pointer-events: none;
+      max-width: 90vw;
+      text-align: center;
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
@@ -1209,14 +1511,29 @@
     .muted-empty {
       text-align: center;
       color: var(--text-muted);
-      padding: 24px 12px;
-      font-size: 13.5px;
+      padding: 22px 12px;
+      font-size: 13px;
+      line-height: 1.55;
     }
 
     .row-flex {
       display: flex;
       gap: 8px;
       align-items: center;
+    }
+
+    .report-preview {
+      margin-top: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      color: #CBD5E1;
+      white-space: pre-wrap;
+      max-height: 220px;
+      overflow-y: auto;
     }
 
     .hidden { display: none !important; }
@@ -1242,24 +1559,53 @@
     <!-- Main Content -->
     <main id="main-content" class="main-content"></main>
 
-    <!-- Bottom Dock: Rest Timer + Tab Navigation -->
+    <!-- Bottom Dock: Rest Timer + 5-Tab Navigation -->
     <div class="bottom-dock">
       <div class="timer-bar" id="timer-bar"></div>
       <nav class="bottom-nav">
         <button class="nav-item active" data-tab="workout" onclick="switchTab('workout')">
-          <span class="nav-icon">🏋️</span>
+          <span class="ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>
+            </svg>
+          </span>
           <span>오늘 운동</span>
         </button>
         <button class="nav-item" data-tab="history" onclick="switchTab('history')">
-          <span class="nav-icon">📅</span>
-          <span>기록·달력</span>
+          <span class="ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="17" rx="2.5"/>
+              <path d="M8 2v4M16 2v4M3 9.5h18"/>
+            </svg>
+          </span>
+          <span>달력</span>
+        </button>
+        <button class="nav-item" data-tab="analytics" onclick="switchTab('analytics')">
+          <span class="ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 19h18"/>
+              <path d="M6 15l4-4 3.5 2.5L19 7"/>
+              <circle cx="19" cy="7" r="1.5" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <span>분석</span>
         </button>
         <button class="nav-item" data-tab="editor" onclick="switchTab('editor')">
-          <span class="nav-icon">✏️</span>
-          <span>루틴 편집</span>
+          <span class="ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"/>
+              <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+            </svg>
+          </span>
+          <span>편집</span>
         </button>
         <button class="nav-item" data-tab="settings" onclick="switchTab('settings')">
-          <span class="nav-icon">⚙️</span>
+          <span class="ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+            </svg>
+          </span>
           <span>설정</span>
         </button>
       </nav>
@@ -1273,6 +1619,38 @@
   <div id="toast" class="toast"></div>
 
   <script>
+    /* ============================================================
+       Monochrome Vector Icons (Zero Emojis)
+    ============================================================ */
+    const ICONS = {
+      check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+      alert: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+      info: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+      edit: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+      trash: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
+      swap: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>',
+      activity: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
+      trend: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>',
+      award: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>',
+      bar: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+      copy: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+      undo: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>',
+      download: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+      upload: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
+      sliders: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>',
+      code: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+      up: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>',
+      down: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
+      left: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>',
+      right: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>',
+      close: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+      plus: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>'
+    };
+
+    function icon(name) {
+      return `<span class="ic">${ICONS[name] || ''}</span>`;
+    }
+
     /* ============================================================
        PWA Manifest & Icon Injection (Single-File Standalone Ready)
     ============================================================ */
@@ -1295,7 +1673,7 @@
         const manifest = {
           name: '4분할 운동 트래커',
           short_name: '운동 트래커',
-          description: '자유 순환 4분할 웨이트 & 인클라인 유산소 일지',
+          description: '자유 순환 4분할 웨이트, 인클라인 유산소 및 성장 분석 트래커',
           start_url: '.',
           display: 'standalone',
           orientation: 'portrait',
@@ -1312,9 +1690,16 @@
     })();
 
     /* ============================================================
-       Default 4-Split Routine Data (Pre-loaded User Spec)
+       Core Constants & Storage (Preserving workout_tracker_s25_v2)
     ============================================================ */
     const STORAGE_KEY = 'workout_tracker_s25_v2';
+
+    const MAIN_LIFTS = [
+      '프리 스쿼트',
+      '벤치 프레스',
+      '바벨 OHP',
+      '루마니안 데드리프트 (RDL)'
+    ];
 
     const SET_TYPE_META = {
       warmup:  { label: '워밍업', cls: 'tag-warmup' },
@@ -1324,23 +1709,23 @@
     };
 
     const CONDITION_LIST = [
-      { score: 1, icon: '😫', label: '매우피곤' },
-      { score: 2, icon: '😕', label: '저조' },
-      { score: 3, icon: '🙂', label: '보통' },
-      { score: 4, icon: '💪', label: '좋음' },
-      { score: 5, icon: '🔥', label: '최상' }
+      { score: 1, label: '매우 피곤' },
+      { score: 2, label: '저조' },
+      { score: 3, label: '보통' },
+      { score: 4, label: '좋음' },
+      { score: 5, label: '최상' }
     ];
 
     const BODY_STATUS_TAGS = [
-      { id: 'adductor_ok',   label: '내전근 정상', pain: false },
-      { id: 'adductor_tight',label: '내전근 뻐근', pain: true },
-      { id: 'adductor_pain', label: '내전근 통증', pain: true },
-      { id: 'back_ok',       label: '허리 양호',   pain: false },
-      { id: 'back_tired',    label: '허리 피로',   pain: true },
-      { id: 'shoulder_tight',label: '어깨 뻐근',   pain: true },
-      { id: 'joint_caution', label: '팔꿈치·손목 주의', pain: true },
-      { id: 'pump_great',    label: '펌핑 최상',   pain: false },
-      { id: 'pr_up',         label: '증량 성공',   pain: false }
+      { id: 'adductor_ok',    label: '내전근 정상', pain: false },
+      { id: 'adductor_tight', label: '내전근 뻐근', pain: true },
+      { id: 'adductor_pain',  label: '내전근 통증', pain: true },
+      { id: 'back_ok',        label: '허리 양호',   pain: false },
+      { id: 'back_tired',     label: '허리 피로',   pain: true },
+      { id: 'shoulder_tight', label: '어깨 뻐근',   pain: true },
+      { id: 'joint_caution',  label: '팔꿈치·손목 주의', pain: true },
+      { id: 'pump_great',     label: '펌핑 최상',   pain: false },
+      { id: 'pr_up',          label: '증량 성공',   pain: false }
     ];
 
     function uid(prefix = 'id') {
@@ -1674,14 +2059,29 @@
         routines: getDefaultRoutines(),
         history: [],
         cardioDefault: { incline: 13, speed: 5.0, minutes: 10 },
+        cardioStageTemplate: null,
+        lastAiUndoSnapshot: null,
         activeSession: {
-          selectedId: 'r1', // 'r1'~'r4' or 'cardio'
-          checks: {},       // { setId: true }
-          overrides: {},    // { setId: { weight, reps } }
+          selectedId: 'r1',
+          checks: {},
+          overrides: {},
           cardioEnabled: false,
           cardioStages: [{ id: uid('st'), incline: 13, speed: 5.0, minutes: 10 }]
         }
       };
+    }
+
+    function getInitialCardioStages(stObj = state) {
+      if (Array.isArray(stObj.cardioStageTemplate) && stObj.cardioStageTemplate.length > 0) {
+        return stObj.cardioStageTemplate.map(s => ({
+          id: uid('st'),
+          incline: Number(s.incline) || 0,
+          speed: Number(s.speed) || 0,
+          minutes: Math.max(1, Number(s.minutes) || 10)
+        }));
+      }
+      const d = stObj.cardioDefault || { incline: 13, speed: 5.0, minutes: 10 };
+      return [{ id: uid('st'), incline: Number(d.incline) || 13, speed: Number(d.speed) || 5.0, minutes: Math.max(1, Number(d.minutes) || 10) }];
     }
 
     function loadState() {
@@ -1691,6 +2091,8 @@
         const parsed = JSON.parse(raw);
         if (!parsed || !Array.isArray(parsed.routines)) return getDefaultState();
         if (!parsed.cardioDefault) parsed.cardioDefault = { incline: 13, speed: 5.0, minutes: 10 };
+        if (!('cardioStageTemplate' in parsed)) parsed.cardioStageTemplate = null;
+        if (!('lastAiUndoSnapshot' in parsed)) parsed.lastAiUndoSnapshot = null;
         if (!parsed.activeSession) parsed.activeSession = getDefaultState().activeSession;
         if (!Array.isArray(parsed.history)) parsed.history = [];
         return parsed;
@@ -1708,6 +2110,18 @@
     let expandedCues = {};
     let editingCueId = null;
 
+    // Analytics UI State
+    let analyticsPeriod = '4w';        // '4w' | '12w' | 'all'
+    let analyticsMetric = 'maxWeight'; // 'maxWeight' | 'est1rm' | 'volume'
+    let analyticsExercise = '';
+    let aiReportPeriod = '4w';         // '2w' | '4w' | 'all'
+    let showReportPreview = false;
+
+    // AI Routine Patch UI State
+    let aiPatchInput = '';
+    let aiPatchPreview = null;
+    let aiPatchError = '';
+
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1717,7 +2131,7 @@
     }
 
     /* ============================================================
-       Date & Helper Utilities
+       Date, Math & Clipboard Utilities
     ============================================================ */
     function toDateStr(d) {
       const y = d.getFullYear();
@@ -1738,6 +2152,22 @@
       return Math.round((today - target) / 86400000);
     }
 
+    function getMondayOfDate(d) {
+      const day = d.getDay();
+      const diff = (day === 0 ? -6 : 1 - day);
+      return new Date(d.getFullYear(), d.getMonth(), d.getDate() + diff);
+    }
+
+    function getWeekStartStr(dateStr) {
+      return toDateStr(getMondayOfDate(parseDateStr(dateStr)));
+    }
+
+    function getDaysAgoStr(days) {
+      const d = new Date();
+      d.setDate(d.getDate() - days);
+      return toDateStr(d);
+    }
+
     function formatElapsed(dateStr) {
       const diff = diffDaysFromToday(dateStr);
       if (diff === null) return { text: '미수행', fresh: false };
@@ -1746,13 +2176,21 @@
       return { text: `${diff}일 전`, fresh: false };
     }
 
+    function calc1RM(weight, reps) {
+      const w = Number(weight) || 0;
+      const r = Number(reps) || 0;
+      if (w <= 0 || r <= 0) return 0;
+      if (r === 1) return Math.round(w * 10) / 10;
+      return Math.round(w * (1 + r / 30) * 10) / 10;
+    }
+
     function getLastDateForRoutine(routineId) {
       const matches = state.history.filter(h => {
         if (routineId === 'cardio') return h.cardio && h.cardio.stages && h.cardio.stages.length > 0;
         return h.routineId === routineId;
       });
       if (!matches.length) return null;
-      matches.sort((a, b) => (b.date + b.timestamp).localeCompare(a.date + a.timestamp));
+      matches.sort((a, b) => (b.date + String(b.timestamp || 0)).localeCompare(a.date + String(a.timestamp || 0)));
       return matches[0].date;
     }
 
@@ -1781,22 +2219,33 @@
 
     function summarizeCardio(stages) {
       if (!stages || !stages.length) return null;
-      const incStart = stages[0].incline;
-      const incEnd = stages[stages.length - 1].incline;
+      const incStart = Number(stages[0].incline) || 0;
+      const incEnd = Number(stages[stages.length - 1].incline) || 0;
       const incMax = Math.max(...stages.map(s => Number(s.incline) || 0));
       const spdStart = Number(stages[0].speed) || 0;
       const spdEnd = Number(stages[stages.length - 1].speed) || 0;
+      const spdMax = Math.max(...stages.map(s => Number(s.speed) || 0));
       const totalMin = stages.reduce((acc, s) => acc + (Number(s.minutes) || 0), 0);
       const totalKm = stages.reduce((acc, s) => acc + ((Number(s.speed) || 0) * ((Number(s.minutes) || 0) / 60)), 0);
+      const avgIncline = totalMin > 0
+        ? stages.reduce((acc, s) => acc + (Number(s.incline) || 0) * (Number(s.minutes) || 0), 0) / totalMin
+        : incStart;
+      const avgSpeed = totalMin > 0
+        ? stages.reduce((acc, s) => acc + (Number(s.speed) || 0) * (Number(s.minutes) || 0), 0) / totalMin
+        : spdStart;
       const incText = (incStart === incEnd && incStart === incMax)
         ? `경사 ${incStart}`
         : `경사 ${incStart}→${incEnd}`;
-      const spdText = (spdStart === spdEnd)
+      const spdText = (spdStart === spdEnd && spdStart === spdMax)
         ? `속도 ${spdStart.toFixed(1)}`
         : `속도 ${spdStart.toFixed(1)}→${spdEnd.toFixed(1)}`;
       return {
         incText,
         spdText,
+        incMax,
+        spdMax,
+        avgIncline: Number(avgIncline.toFixed(1)),
+        avgSpeed: Number(avgSpeed.toFixed(1)),
         stageCount: stages.length,
         totalMin,
         totalKm: Number(totalKm.toFixed(2)),
@@ -1817,7 +2266,34 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    async function copyTextToClipboard(text, successMsg) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          showToast(successMsg);
+          return true;
+        }
+      } catch (e) {}
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        if (ok) {
+          showToast(successMsg);
+          return true;
+        }
+      } catch (e) {}
+      showToast('복사에 실패했습니다. 브라우저 권한을 확인하세요.');
+      return false;
     }
 
     /* ============================================================
@@ -1938,7 +2414,7 @@
         timerState.finished = true;
         clearInterval(timerState.interval);
         playTimerBeep();
-        showToast('휴식 종료! 다음 세트 시작하세요');
+        showToast('휴식 종료 · 다음 세트를 시작하세요');
       } else {
         timerState.remainSec = left;
       }
@@ -2001,7 +2477,7 @@
       bar.innerHTML = `
         <div class="timer-running">
           <div class="timer-clock ${timerState.finished ? 'done' : ''}">
-            ${timerState.finished ? '완료!' : formatClock(timerState.remainSec)}
+            ${timerState.finished ? '완료' : formatClock(timerState.remainSec)}
           </div>
           <div class="timer-ctrl-group">
             <button class="timer-ctrl" onclick="adjustTimer(-15)">-15초</button>
@@ -2039,6 +2515,7 @@
       const main = document.getElementById('main-content');
       if (currentTab === 'workout') main.innerHTML = renderWorkoutTab();
       else if (currentTab === 'history') main.innerHTML = renderHistoryTab();
+      else if (currentTab === 'analytics') main.innerHTML = renderAnalyticsTab();
       else if (currentTab === 'editor') main.innerHTML = renderEditorTab();
       else main.innerHTML = renderSettingsTab();
     }
@@ -2082,7 +2559,6 @@
       const isCardioOnly = selectedId === 'cardio';
       const routine = state.routines.find(r => r.id === selectedId) || state.routines[0];
 
-      // Routine Selector Cards
       const cardsHtml = state.routines.map(r => {
         const lastDate = getLastDateForRoutine(r.id);
         const el = formatElapsed(lastDate);
@@ -2137,7 +2613,7 @@
         if (routine.notice) {
           bodyHtml += `
             <div class="notice-banner">
-              <span>⚠️</span>
+              ${icon('alert')}
               <div>${escapeHtml(routine.notice)}</div>
             </div>
           `;
@@ -2163,15 +2639,13 @@
         `;
       }
 
-      // Cardio Module
       bodyHtml += renderCardioCard(isCardioOnly);
 
-      // Finish Workout CTA
       bodyHtml += `
         <div style="margin-top: 14px; display:flex; flex-direction:column; gap:8px;">
           <button class="btn btn-primary" onclick="openCompleteModal()">
-            <span>✓</span>
-            <span>${isCardioOnly ? '유산소 완료 & 일지 저장' : '오늘 운동 완료 & 일지 저장'}</span>
+            ${icon('check')}
+            <span>${isCardioOnly ? '유산소 완료 및 일지 저장' : '오늘 운동 완료 및 일지 저장'}</span>
           </button>
         </div>
       `;
@@ -2202,23 +2676,17 @@
             <div class="set-tag ${meta.cls}">${meta.label}</div>
             <div class="stepper">
               <button class="step-btn" onclick="stepSet('${s.id}', 'weight', -${wStep})">−</button>
-              <div class="step-input-wrap">
-                <input class="step-input" type="number" step="0.5" inputmode="decimal" value="${val.weight}"
-                  onchange="directSetInput('${s.id}', 'weight', this.value)" />
-                <span class="step-unit">kg</span>
-              </div>
+              <input class="step-input" type="number" step="0.5" inputmode="decimal" value="${val.weight}"
+                onchange="directSetInput('${s.id}', 'weight', this.value)" aria-label="중량(kg)" />
               <button class="step-btn" onclick="stepSet('${s.id}', 'weight', ${wStep})">+</button>
             </div>
             <div class="stepper">
               <button class="step-btn" onclick="stepSet('${s.id}', 'reps', -1)">−</button>
-              <div class="step-input-wrap">
-                <input class="step-input" type="number" inputmode="numeric" value="${val.reps}"
-                  onchange="directSetInput('${s.id}', 'reps', this.value)" />
-                <span class="step-unit">회</span>
-              </div>
+              <input class="step-input" type="number" inputmode="numeric" value="${val.reps}"
+                onchange="directSetInput('${s.id}', 'reps', this.value)" aria-label="횟수(회)" />
               <button class="step-btn" onclick="stepSet('${s.id}', 'reps', 1)">+</button>
             </div>
-            <button class="check-btn" onclick="toggleSetCheck('${s.id}')">${done ? '✓' : ''}</button>
+            <button class="check-btn" onclick="toggleSetCheck('${s.id}')" aria-label="세트 완료">${done ? icon('check') : ''}</button>
           </div>
         `;
       }).join('');
@@ -2234,7 +2702,7 @@
               </div>
             </div>
             <div class="ex-actions">
-              ${ex.altName ? `<button class="chip-btn alt-btn" onclick="toggleAltExercise('${ex.id}')">⇄ ${escapeHtml(ex.activeAlt ? ex.name : ex.altName)}</button>` : ''}
+              ${ex.altName ? `<button class="chip-btn alt-btn" onclick="toggleAltExercise('${ex.id}')">${icon('swap')}<span>${escapeHtml(ex.activeAlt ? ex.name : ex.altName)}</span></button>` : ''}
               <button class="chip-btn" onclick="toggleCue('${ex.id}')">${cueOpen ? '큐잉 숨김' : '큐잉'}</button>
             </div>
           </div>
@@ -2249,13 +2717,13 @@
                   </div>
                 </div>
               ` : `
-                <span>💡 ${escapeHtml(ex.cue || '등록된 큐잉 메모가 없습니다.')}</span>
-                <button class="icon-sm-btn" onclick="startEditCue('${ex.id}')" title="큐잉 수정">✎</button>
+                <div class="cue-text">${icon('info')}<span>${escapeHtml(ex.cue || '등록된 큐잉 메모가 없습니다.')}</span></div>
+                <button class="icon-sm-btn" onclick="startEditCue('${ex.id}')" title="큐잉 수정">${icon('edit')}</button>
               `}
             </div>
           ` : ''}
           <div class="set-col-labels">
-            <span>구분</span><span>중량</span><span>횟수</span><span>완료</span>
+            <span>구분</span><span>중량 (kg)</span><span>횟수 (회)</span><span>완료</span>
           </div>
           <div class="set-list">
             ${setsHtml}
@@ -2273,7 +2741,7 @@
         <div class="stage-row">
           <div class="stage-top">
             <span class="stage-badge">${i + 1}구간</span>
-            ${stages.length > 1 ? `<button class="icon-sm-btn" onclick="removeCardioStage('${st.id}')">✕</button>` : ''}
+            ${stages.length > 1 ? `<button class="icon-sm-btn" onclick="removeCardioStage('${st.id}')" aria-label="구간 삭제">${icon('close')}</button>` : ''}
           </div>
           <div class="stage-grid">
             <div class="stage-field">
@@ -2308,7 +2776,7 @@
         <div class="cardio-card">
           <div class="cardio-header">
             <div>
-              <div class="cardio-title">🏃 인클라인 유산소 (구간 상승 기록)</div>
+              <div class="cardio-title">${icon('activity')}<span>인클라인 유산소 (구간 상승 기록)</span></div>
               <div style="font-size:11.5px; color:var(--text-dim); margin-top:2px;">
                 ${isCardioOnly ? '웨이트 휴식일 유산소 단독 기록 모드' : '웨이트 후 유산소 기록을 함께 남기려면 켜세요'}
               </div>
@@ -2327,7 +2795,7 @@
               ${stagesHtml}
             </div>
             <div style="margin-top:10px;">
-              <button class="btn btn-mint" onclick="addCardioStage()">+ 구간 추가 (직전 경사·속도 복사)</button>
+              <button class="btn btn-mint" onclick="addCardioStage()">${icon('plus')}<span>구간 추가 (직전 경사·속도 복사)</span></button>
             </div>
           ` : ''}
         </div>
@@ -2416,8 +2884,7 @@
     function toggleCardioEnabled() {
       state.activeSession.cardioEnabled = !state.activeSession.cardioEnabled;
       if (state.activeSession.cardioEnabled && (!state.activeSession.cardioStages || !state.activeSession.cardioStages.length)) {
-        const d = state.cardioDefault;
-        state.activeSession.cardioStages = [{ id: uid('st'), incline: d.incline, speed: d.speed, minutes: d.minutes }];
+        state.activeSession.cardioStages = getInitialCardioStages();
       }
       saveState();
       render();
@@ -2461,11 +2928,11 @@
     }
 
     /* ============================================================
-       Workout Completion & Journal Modal (Q9-B)
+       Workout Completion & Journal Modal + PR Detection
     ============================================================ */
     let modalDraft = {
       condition: 4,
-      tags: ['adductor_ok'],
+      tags: [],
       journal: ''
     };
 
@@ -2474,8 +2941,7 @@
       const routine = state.routines.find(r => r.id === state.activeSession.selectedId);
       const cardioOn = isCardioOnly || state.activeSession.cardioEnabled;
 
-      if (!isCardioOnly) {
-        const m = getWorkoutMetrics(routine);
+      if (!isCardioOnly && routine) {
         const anyChecked = routine.exercises.some(ex => getActiveSets(ex).some(s => state.activeSession.checks[s.id]));
         if (!anyChecked && !cardioOn) {
           showToast('완료 체크된 세트나 유산소 기록이 없습니다');
@@ -2491,7 +2957,7 @@
       const isCardioOnly = state.activeSession.selectedId === 'cardio';
       const routine = state.routines.find(r => r.id === state.activeSession.selectedId);
       const cardioOn = isCardioOnly || state.activeSession.cardioEnabled;
-      const m = !isCardioOnly ? getWorkoutMetrics(routine) : null;
+      const m = (!isCardioOnly && routine) ? getWorkoutMetrics(routine) : null;
       const cSum = cardioOn ? summarizeCardio(state.activeSession.cardioStages) : null;
 
       const root = document.getElementById('modal-root');
@@ -2504,7 +2970,7 @@
               ${isCardioOnly ? '유산소 일지 저장' : `${escapeHtml(routine.code)} · ${escapeHtml(routine.name)} 완료`}
             </div>
             <div class="section-card" style="background:var(--surface-2); margin-bottom:14px;">
-              ${!isCardioOnly ? `
+              ${!isCardioOnly && m ? `
                 <div style="display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:${cSum ? '6px' : '0'};">
                   <span style="color:var(--text-dim)">순수 본 운동</span>
                   <strong style="color:var(--sky)">${m.doneWorkSets}세트 · ${m.pureVolume.toLocaleString()} kg</strong>
@@ -2518,11 +2984,11 @@
               ` : ''}
             </div>
 
-            <div class="form-label">오늘 컨디션</div>
+            <div class="form-label">오늘 컨디션 (1 ~ 5)</div>
             <div class="cond-grid">
               ${CONDITION_LIST.map(c => `
                 <button type="button" class="cond-btn ${modalDraft.condition === c.score ? 'selected' : ''}" onclick="setModalCondition(${c.score})">
-                  <span style="font-size:20px;">${c.icon}</span>
+                  <span class="cond-num">${c.score}</span>
                   <span>${c.label}</span>
                 </button>
               `).join('')}
@@ -2538,7 +3004,7 @@
 
             <div class="form-group">
               <label class="form-label">한 줄 운동 일지</label>
-              <textarea id="journal-textarea" class="textarea-input" placeholder="오늘 자극 느낌, 중량 증량 메모, 내전근 상태 등을 편하게 적어보세요."
+              <textarea id="journal-textarea" class="textarea-input" placeholder="오늘 자극 느낌, 중량 증량 메모, 컨디션 특이사항을 기록하세요."
                 oninput="modalDraft.journal = this.value">${escapeHtml(modalDraft.journal)}</textarea>
             </div>
 
@@ -2571,15 +3037,65 @@
       root.innerHTML = '';
     }
 
+    function buildPrMapFromHistory(historyList) {
+      const map = {};
+      historyList.forEach(log => {
+        (log.exercises || []).forEach(ex => {
+          const workSets = (ex.sets || []).filter(s => s.type !== 'warmup');
+          if (!workSets.length) return;
+          if (!map[ex.name]) {
+            map[ex.name] = {
+              name: ex.name,
+              maxWeight: 0,
+              maxWeightReps: 0,
+              maxWeightDate: '',
+              max1RM: 0,
+              max1RMDate: '',
+              maxSessionVol: 0,
+              maxSessionVolDate: '',
+              sessions: 0
+            };
+          }
+          const rec = map[ex.name];
+          rec.sessions++;
+          let sessionVol = 0;
+          workSets.forEach(s => {
+            const w = Number(s.weight) || 0;
+            const r = Number(s.reps) || 0;
+            const e1 = calc1RM(w, r);
+            sessionVol += w * r;
+            if (w > rec.maxWeight || (w === rec.maxWeight && r > rec.maxWeightReps)) {
+              rec.maxWeight = w;
+              rec.maxWeightReps = r;
+              rec.maxWeightDate = log.date;
+            }
+            if (e1 > rec.max1RM) {
+              rec.max1RM = e1;
+              rec.max1RMDate = log.date;
+            }
+          });
+          sessionVol = Math.round(sessionVol);
+          if (sessionVol > rec.maxSessionVol) {
+            rec.maxSessionVol = sessionVol;
+            rec.maxSessionVolDate = log.date;
+          }
+        });
+      });
+      return map;
+    }
+
     function confirmSaveWorkout() {
       const isCardioOnly = state.activeSession.selectedId === 'cardio';
       const routine = !isCardioOnly ? state.routines.find(r => r.id === state.activeSession.selectedId) : null;
       const cardioOn = isCardioOnly || state.activeSession.cardioEnabled;
       const todayStr = toDateStr(new Date());
 
+      const priorPRs = buildPrMapFromHistory(state.history);
+
       let loggedExercises = [];
       let workSetsCount = 0;
       let pureVolume = 0;
+      let prHits = [];
 
       if (!isCardioOnly && routine) {
         routine.exercises.forEach(ex => {
@@ -2588,7 +3104,6 @@
           activeSets.forEach(s => {
             if (state.activeSession.checks[s.id]) {
               const v = getSetVal(s);
-              // Auto-update baseline routine weight & reps from latest performed values (Q6-A)
               s.weight = v.weight;
               s.reps = v.reps;
               doneSets.push({ type: s.type, weight: v.weight, reps: v.reps });
@@ -2599,10 +3114,24 @@
             }
           });
           if (doneSets.length) {
-            loggedExercises.push({
-              name: (ex.altName && ex.activeAlt) ? ex.altName : ex.name,
-              sets: doneSets
-            });
+            const exName = (ex.altName && ex.activeAlt) ? ex.altName : ex.name;
+            loggedExercises.push({ name: exName, sets: doneSets });
+
+            const workSets = doneSets.filter(s => s.type !== 'warmup');
+            const prev = priorPRs[exName];
+            if (prev && workSets.length) {
+              let bestW = 0, bestR = 0, best1RM = 0;
+              workSets.forEach(s => {
+                const w = Number(s.weight) || 0;
+                const r = Number(s.reps) || 0;
+                const e1 = calc1RM(w, r);
+                if (w > bestW || (w === bestW && r > bestR)) { bestW = w; bestR = r; }
+                if (e1 > best1RM) best1RM = e1;
+              });
+              if (bestW > prev.maxWeight || (bestW === prev.maxWeight && bestR > prev.maxWeightReps) || best1RM >= prev.max1RM + 0.5) {
+                prHits.push({ name: exName, weight: bestW, reps: bestR, est1rm: best1RM });
+              }
+            }
           }
         });
       }
@@ -2629,6 +3158,7 @@
         workSetsCount,
         pureVolume: Math.round(pureVolume),
         exercises: loggedExercises,
+        prHits,
         cardio: cardioData,
         condition: modalDraft.condition,
         tags: [...modalDraft.tags],
@@ -2637,15 +3167,13 @@
 
       state.history.unshift(entry);
 
-      // Reset current session & advance recommendation
       const nextRec = getRecommendedRoutineId();
-      const d = state.cardioDefault;
       state.activeSession = {
         selectedId: nextRec,
         checks: {},
         overrides: {},
         cardioEnabled: false,
-        cardioStages: [{ id: uid('st'), incline: d.incline, speed: d.speed, minutes: d.minutes }]
+        cardioStages: getInitialCardioStages()
       };
 
       saveState();
@@ -2655,17 +3183,21 @@
       calViewYear = new Date().getFullYear();
       calViewMonth = new Date().getMonth();
       switchTab('history');
-      showToast('오늘 운동 일지가 저장되었습니다!');
+
+      if (prHits.length) {
+        const names = prHits.slice(0, 2).map(p => p.name).join(', ');
+        showToast(`저장 완료 · PR 갱신 (${names}${prHits.length > 2 ? ` 외 ${prHits.length - 2}건` : ''})`);
+      } else {
+        showToast('오늘 운동 일지가 저장되었습니다');
+      }
     }
 
     /* ============================================================
-       TAB 2: HISTORY & CALENDAR TAB (Dual Dots + Weekly Summary)
+       TAB 2: CALENDAR & HISTORY TAB
     ============================================================ */
     function getWeekRange() {
       const now = new Date();
-      const day = now.getDay(); // 0 Sun .. 6 Sat
-      const diffToMon = (day === 0 ? -6 : 1 - day);
-      const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMon);
+      const mon = getMondayOfDate(now);
       const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
       return { start: toDateStr(mon), end: toDateStr(sun) };
     }
@@ -2678,7 +3210,6 @@
       const weekVol = weekLogs.reduce((a, h) => a + (h.pureVolume || 0), 0);
       const weekCardioMin = weekLogs.reduce((a, h) => a + (h.cardio?.summary?.totalMin || 0), 0);
 
-      // Map date -> { weight, cardio }
       const dayMap = {};
       state.history.forEach(h => {
         if (!dayMap[h.date]) dayMap[h.date] = { weight: false, cardio: false };
@@ -2740,9 +3271,9 @@
 
         <div class="section-card">
           <div class="cal-header">
-            <button class="icon-sm-btn" onclick="shiftMonth(-1)">‹</button>
+            <button class="icon-sm-btn" onclick="shiftMonth(-1)" aria-label="이전 달">${icon('left')}</button>
             <div class="cal-month">${calViewYear}년 ${calViewMonth + 1}월</div>
-            <button class="icon-sm-btn" onclick="shiftMonth(1)">›</button>
+            <button class="icon-sm-btn" onclick="shiftMonth(1)" aria-label="다음 달">${icon('right')}</button>
           </div>
           <div class="cal-weekdays">
             <span style="color:var(--rose)">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span style="color:var(--sky)">토</span>
@@ -2762,7 +3293,7 @@
             <span style="font-size:12px; color:var(--text-dim); font-weight:600;">${dayLogs.length}건</span>
           </div>
           ${dayLogs.length ? dayLogs.map(renderLogCard).join('') : `
-            <div class="muted-empty">선택한 날짜에 저장된 운동 기록이 없습니다.<br/>(기록 없는 날은 자연스럽게 휴식일로 표시됩니다)</div>
+            <div class="muted-empty">선택한 날짜에 저장된 운동 기록이 없습니다.<br/>기록이 없는 날은 자연스럽게 휴식일로 표시됩니다.</div>
           `}
         </div>
       `;
@@ -2776,12 +3307,16 @@
         return `<span class="status-chip ${meta.pain ? 'pain' : 'good'}">${meta.label}</span>`;
       }).join('');
 
+      const prBadge = (Array.isArray(log.prHits) && log.prHits.length)
+        ? `<span class="pr-pill">PR 갱신 ${log.prHits.length}건</span>`
+        : '';
+
       const exDetailHtml = (log.exercises || []).map(ex => {
         const setText = ex.sets.map(s => {
-          const prefix = s.type === 'warmup' ? '[워]' : '';
-          return `${prefix}${s.weight}×${s.reps}`;
+          const prefix = s.type === 'warmup' ? '[워밍업] ' : '';
+          return `${prefix}${s.weight}kg × ${s.reps}`;
         }).join(' · ');
-        return `<div style="font-size:12.5px; padding:4px 0; border-bottom:1px solid rgba(255,255,255,0.05);">
+        return `<div style="font-size:12.5px; padding:5px 0; border-bottom:1px solid rgba(255,255,255,0.05);">
           <strong style="color:#E2E8F0;">${escapeHtml(ex.name)}</strong>
           <div style="color:var(--text-dim); font-size:12px; margin-top:2px;">${setText}</div>
         </div>`;
@@ -2789,7 +3324,9 @@
 
       const cardioHtml = log.cardio ? `
         <div style="margin-top:8px; padding:8px 10px; border-radius:10px; background:var(--mint-dim); border:1px solid var(--mint-border);">
-          <div style="font-size:12.5px; font-weight:700; color:#6EE7B7;">🏃 ${escapeHtml(log.cardio.summary?.headline || '유산소')}</div>
+          <div style="font-size:12.5px; font-weight:700; color:#6EE7B7; display:flex; align-items:center; gap:5px;">
+            ${icon('activity')}<span>${escapeHtml(log.cardio.summary?.headline || '유산소')}</span>
+          </div>
           <div style="font-size:11.5px; color:#A7F3D0; margin-top:4px;">
             ${log.cardio.stages.map((st, i) => `${i + 1}구간: 경사 ${st.incline} · 속도 ${st.speed} · ${st.minutes}분`).join(' / ')}
           </div>
@@ -2800,19 +3337,22 @@
         <div class="log-card">
           <div class="log-top">
             <div>
-              <div class="log-title">${escapeHtml(log.routineLabel)}</div>
-              <div style="font-size:12px; color:var(--text-dim); margin-top:2px;">
+              <div class="log-title">
+                <span>${escapeHtml(log.routineLabel)}</span>
+                ${prBadge}
+              </div>
+              <div style="font-size:12px; color:var(--text-dim); margin-top:3px;">
                 ${log.hasWeight ? `본 ${log.workSetsCount}세트 · ${log.pureVolume.toLocaleString()} kg` : '유산소 단독'}
-                ${cond ? ` · 컨디션 ${cond.icon} ${cond.label}` : ''}
+                ${cond ? ` · 컨디션 ${cond.score}/5 (${cond.label})` : ''}
               </div>
             </div>
-            <button class="icon-sm-btn" onclick="deleteLog('${log.id}')" title="기록 삭제">🗑</button>
+            <button class="icon-sm-btn danger" onclick="deleteLog('${log.id}')" title="기록 삭제" aria-label="기록 삭제">${icon('trash')}</button>
           </div>
           ${tagsHtml ? `<div class="tag-wrap">${tagsHtml}</div>` : ''}
           ${cardioHtml}
-          ${log.journal ? `<div class="journal-box">📝 ${escapeHtml(log.journal)}</div>` : ''}
+          ${log.journal ? `<div class="journal-box">${escapeHtml(log.journal)}</div>` : ''}
           ${exDetailHtml ? `
-            <details style="margin-top:8px;">
+            <details style="margin-top:9px;">
               <summary style="font-size:12px; color:var(--sky); cursor:pointer; font-weight:600;">수행 세트 상세 보기</summary>
               <div style="margin-top:6px;">${exDetailHtml}</div>
             </details>
@@ -2842,7 +3382,599 @@
     }
 
     /* ============================================================
-       TAB 3: ROUTINE EDITOR TAB (Full Customization)
+       TAB 3: ANALYTICS TAB (Growth, PR Board, Volume/Balance, Cardio, AI Report)
+    ============================================================ */
+    function filterHistoryByPeriod(periodKey) {
+      const sorted = [...state.history].sort((a, b) => (a.date + String(a.timestamp || 0)).localeCompare(b.date + String(b.timestamp || 0)));
+      if (periodKey === 'all') return sorted;
+      const days = periodKey === '2w' ? 13 : periodKey === '4w' ? 27 : 83;
+      const cutoff = getDaysAgoStr(days);
+      return sorted.filter(h => h.date >= cutoff);
+    }
+
+    function getAllExerciseNamesForSelect() {
+      const recordedSet = new Set();
+      state.history.forEach(h => (h.exercises || []).forEach(ex => recordedSet.add(ex.name)));
+      const routineSet = new Set();
+      state.routines.forEach(r => r.exercises.forEach(ex => {
+        routineSet.add(ex.name);
+        if (ex.altName) routineSet.add(ex.altName);
+      }));
+
+      const ordered = [];
+      const addUnique = name => { if (name && !ordered.includes(name)) ordered.push(name); };
+      MAIN_LIFTS.forEach(n => { if (recordedSet.has(n)) addUnique(n); });
+      Array.from(recordedSet).forEach(addUnique);
+      MAIN_LIFTS.forEach(addUnique);
+      Array.from(routineSet).forEach(addUnique);
+      return { ordered, recordedSet };
+    }
+
+    function getExerciseSeries(exName, logsAsc) {
+      const pts = [];
+      logsAsc.forEach(log => {
+        const match = (log.exercises || []).find(e => e.name === exName);
+        if (!match) return;
+        const workSets = (match.sets || []).filter(s => s.type !== 'warmup');
+        if (!workSets.length) return;
+        let maxWeight = 0;
+        let est1rm = 0;
+        let volume = 0;
+        workSets.forEach(s => {
+          const w = Number(s.weight) || 0;
+          const r = Number(s.reps) || 0;
+          if (w > maxWeight) maxWeight = w;
+          const e1 = calc1RM(w, r);
+          if (e1 > est1rm) est1rm = e1;
+          volume += w * r;
+        });
+        pts.push({
+          date: log.date,
+          label: log.date.slice(5),
+          maxWeight: Number(maxWeight.toFixed(1)),
+          est1rm: Number(est1rm.toFixed(1)),
+          volume: Math.round(volume)
+        });
+      });
+      return pts;
+    }
+
+    function buildSvgLineChart(points, valueKey, strokeColor, unit) {
+      if (!points.length) {
+        return `<div class="muted-empty">선택한 기간에 해당 종목의 순수 본 세트 기록이 없습니다.</div>`;
+      }
+      const W = 340, H = 164;
+      const padL = 42, padR = 16, padT = 20, padB = 28;
+      const chartW = W - padL - padR;
+      const chartH = H - padT - padB;
+
+      const vals = points.map(p => p[valueKey]);
+      let minV = Math.min(...vals);
+      let maxV = Math.max(...vals);
+      if (minV === maxV) {
+        minV = Math.max(0, minV - Math.max(2, Math.round(minV * 0.1)));
+        maxV = maxV + Math.max(2, Math.round(maxV * 0.1));
+      } else {
+        const span = maxV - minV;
+        minV = Math.max(0, minV - span * 0.14);
+        maxV = maxV + span * 0.14;
+      }
+
+      const xFor = i => points.length === 1 ? padL + chartW / 2 : padL + (i / (points.length - 1)) * chartW;
+      const yFor = v => padT + chartH - ((v - minV) / (maxV - minV)) * chartH;
+
+      const ticks = [minV, (minV + maxV) / 2, maxV];
+      const gridSvg = ticks.map(t => {
+        const y = yFor(t);
+        const label = t >= 1000 ? (t / 1000).toFixed(1) + 'k' : (Number.isInteger(t) ? t : t.toFixed(1));
+        return `
+          <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#1E293B" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="${padL - 6}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#64748B" font-size="9.5" font-weight="600">${label}</text>
+        `;
+      }).join('');
+
+      const coords = points.map((p, i) => ({ x: xFor(i), y: yFor(p[valueKey]), val: p[valueKey], label: p.label }));
+      const polylineStr = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+      const areaStr = points.length > 1
+        ? `M ${coords[0].x.toFixed(1)},${(padT + chartH).toFixed(1)} L ${coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' L ')} L ${coords[coords.length - 1].x.toFixed(1)},${(padT + chartH).toFixed(1)} Z`
+        : '';
+
+      const stepX = points.length <= 5 ? 1 : Math.ceil(points.length / 5);
+      const xLabelsSvg = coords.map((c, i) => {
+        if (i !== 0 && i !== coords.length - 1 && i % stepX !== 0) return '';
+        return `<text x="${c.x.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#64748B" font-size="9.5">${c.label}</text>`;
+      }).join('');
+
+      const maxVal = Math.max(...vals);
+      const dotsSvg = coords.map((c, i) => {
+        const showVal = points.length <= 6 || i === 0 || i === coords.length - 1 || c.val === maxVal;
+        const valText = c.val >= 1000 ? c.val.toLocaleString() : c.val;
+        return `
+          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${i === coords.length - 1 ? 4.2 : 3.2}" fill="${strokeColor}" stroke="#060A13" stroke-width="1.6"/>
+          ${showVal ? `<text x="${c.x.toFixed(1)}" y="${Math.max(12, c.y - 8).toFixed(1)}" text-anchor="middle" fill="#E2E8F0" font-size="9.5" font-weight="700">${valText}</text>` : ''}
+        `;
+      }).join('');
+
+      const gradId = 'g_' + valueKey;
+      return `
+        <div class="chart-box">
+          <svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="성장 추이 그래프">
+            <defs>
+              <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.26"/>
+                <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.01"/>
+              </linearGradient>
+            </defs>
+            ${gridSvg}
+            ${areaStr ? `<path d="${areaStr}" fill="url(#${gradId})"/>` : ''}
+            ${points.length > 1 ? `<polyline fill="none" stroke="${strokeColor}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${polylineStr}"/>` : ''}
+            ${dotsSvg}
+            ${xLabelsSvg}
+          </svg>
+          ${points.length === 1 ? `<div style="text-align:center; font-size:11.5px; color:var(--text-muted); padding:2px 0 4px;">2회 이상 기록이 쌓이면 추세선이 연결됩니다 (${points[0].date} · ${points[0][valueKey]}${unit})</div>` : ''}
+        </div>
+      `;
+    }
+
+    function buildWeeklyBuckets(periodKey, logsAsc, metricFn) {
+      const nowMon = getMondayOfDate(new Date());
+      let weekCount = periodKey === '4w' ? 4 : periodKey === '12w' ? 12 : 12;
+
+      if (periodKey === 'all' && logsAsc.length) {
+        const earliestMon = getMondayOfDate(parseDateStr(logsAsc[0].date));
+        const diffWeeks = Math.floor((nowMon - earliestMon) / (7 * 86400000)) + 1;
+        weekCount = Math.max(4, Math.min(16, diffWeeks));
+      }
+
+      const buckets = [];
+      for (let i = weekCount - 1; i >= 0; i--) {
+        const d = new Date(nowMon.getFullYear(), nowMon.getMonth(), nowMon.getDate() - i * 7);
+        const key = toDateStr(d);
+        buckets.push({
+          weekStart: key,
+          label: `${d.getMonth() + 1}/${d.getDate()}`,
+          value: 0,
+          sets: 0,
+          sessions: 0
+        });
+      }
+
+      const bMap = {};
+      buckets.forEach(b => bMap[b.weekStart] = b);
+
+      logsAsc.forEach(log => {
+        const wk = getWeekStartStr(log.date);
+        if (bMap[wk]) {
+          bMap[wk].value += metricFn(log);
+          bMap[wk].sets += (log.workSetsCount || 0);
+          bMap[wk].sessions += 1;
+        }
+      });
+
+      return buckets;
+    }
+
+    function buildSvgBarChart(buckets, fillColor, unitLabel) {
+      const W = 340, H = 152;
+      const padL = 38, padR = 10, padT = 18, padB = 26;
+      const chartW = W - padL - padR;
+      const chartH = H - padT - padB;
+
+      const maxV = Math.max(...buckets.map(b => b.value), 1);
+      const barSlot = chartW / buckets.length;
+      const barW = Math.max(8, Math.min(34, barSlot * 0.58));
+
+      const ticks = [0, Math.round(maxV / 2), maxV];
+      const gridSvg = ticks.map(t => {
+        const y = padT + chartH - (t / maxV) * chartH;
+        const txt = t >= 1000 ? (t / 1000).toFixed(1) + 'k' : t;
+        return `
+          <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#1E293B" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="${padL - 5}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#64748B" font-size="9">${txt}</text>
+        `;
+      }).join('');
+
+      const stepLabel = buckets.length <= 6 ? 1 : buckets.length <= 12 ? 2 : 3;
+      const barsSvg = buckets.map((b, i) => {
+        const h = b.value > 0 ? Math.max(3, (b.value / maxV) * chartH) : 0;
+        const x = padL + i * barSlot + (barSlot - barW) / 2;
+        const y = padT + chartH - h;
+        const isLast = i === buckets.length - 1;
+        const showLbl = isLast || i % stepLabel === 0;
+        const valShort = b.value >= 1000 ? (b.value / 1000).toFixed(1) + 'k' : Math.round(b.value);
+        return `
+          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="4"
+            fill="${fillColor}" fill-opacity="${isLast ? '0.95' : '0.62'}"/>
+          ${(buckets.length <= 6 && b.value > 0) ? `<text x="${(x + barW / 2).toFixed(1)}" y="${Math.max(11, y - 4).toFixed(1)}" text-anchor="middle" fill="#CBD5E1" font-size="9" font-weight="700">${valShort}</text>` : ''}
+          ${showLbl ? `<text x="${(x + barW / 2).toFixed(1)}" y="${H - 7}" text-anchor="middle" fill="${isLast ? '#E2E8F0' : '#64748B'}" font-size="9" font-weight="${isLast ? '700' : '500'}">${b.label}</text>` : ''}
+        `;
+      }).join('');
+
+      return `
+        <div class="chart-box">
+          <svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="주간 막대 그래프">
+            ${gridSvg}
+            ${barsSvg}
+          </svg>
+          <div style="text-align:right; font-size:10.5px; color:var(--text-muted); padding:2px 4px 2px;">단위: ${unitLabel} · 주차 시작일(월) 기준</div>
+        </div>
+      `;
+    }
+
+    function renderAnalyticsTab() {
+      const periodLogs = filterHistoryByPeriod(analyticsPeriod);
+      const { ordered, recordedSet } = getAllExerciseNamesForSelect();
+      if (!analyticsExercise || !ordered.includes(analyticsExercise)) {
+        analyticsExercise = ordered[0] || MAIN_LIFTS[0];
+      }
+
+      const exSeries = getExerciseSeries(analyticsExercise, periodLogs);
+      const metricMeta = {
+        maxWeight: { label: '최고 중량', unit: 'kg' },
+        est1rm:    { label: '추정 1RM',  unit: 'kg' },
+        volume:    { label: '종목 볼륨', unit: 'kg' }
+      }[analyticsMetric];
+
+      let growthSummaryHtml = '';
+      if (exSeries.length) {
+        const firstVal = exSeries[0][analyticsMetric];
+        const lastVal = exSeries[exSeries.length - 1][analyticsMetric];
+        const peakVal = Math.max(...exSeries.map(p => p[analyticsMetric]));
+        const diff = Number((lastVal - firstVal).toFixed(1));
+        const diffCls = diff > 0 ? 'delta-pos' : diff < 0 ? 'delta-neg' : 'delta-flat';
+        const diffText = diff > 0 ? `+${diff.toLocaleString()}` : `${diff.toLocaleString()}`;
+        growthSummaryHtml = `
+          <div class="live-stats" style="margin-top:8px; margin-bottom:0;">
+            <div class="stat-pill">
+              <div class="stat-label">시작 → 최근</div>
+              <div class="stat-val" style="font-size:13.5px;">${firstVal.toLocaleString()} → ${lastVal.toLocaleString()}</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-label">기간 변화</div>
+              <div class="stat-val ${diffCls}" style="font-size:14.5px;">${diffText} ${metricMeta.unit}</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-label">기간 최고</div>
+              <div class="stat-val sky" style="font-size:14.5px;">${peakVal.toLocaleString()} ${metricMeta.unit}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      const prMap = buildPrMapFromHistory(state.history);
+      const mainPrCards = MAIN_LIFTS.map(name => {
+        const r = prMap[name];
+        return `
+          <div class="pr-card">
+            <div class="pr-card-name">${escapeHtml(name)}</div>
+            ${r ? `
+              <div class="pr-card-main">${r.maxWeight}kg × ${r.maxWeightReps}</div>
+              <div class="pr-card-sub">1RM ${r.max1RM}kg · ${r.maxWeightDate}</div>
+            ` : `
+              <div class="pr-card-main" style="color:var(--text-muted); font-size:14px;">기록 없음</div>
+              <div class="pr-card-sub">본 세트 완료 시 자동 집계</div>
+            `}
+          </div>
+        `;
+      }).join('');
+
+      const otherPrList = Object.values(prMap)
+        .filter(r => !MAIN_LIFTS.includes(r.name))
+        .sort((a, b) => b.max1RM - a.max1RM);
+
+      const weightLogs = periodLogs.filter(h => h.hasWeight);
+      const volBuckets = buildWeeklyBuckets(analyticsPeriod, weightLogs, l => l.pureVolume || 0);
+      const totalPeriodVol = weightLogs.reduce((a, l) => a + (l.pureVolume || 0), 0);
+      const totalPeriodSets = weightLogs.reduce((a, l) => a + (l.workSetsCount || 0), 0);
+      const activeWeeksCount = volBuckets.filter(b => b.value > 0).length || 1;
+      const avgWeeklyVol = Math.round(totalPeriodVol / activeWeeksCount);
+
+      const splitCounts = state.routines.map(r => {
+        const matched = weightLogs.filter(l => l.routineId === r.id);
+        return {
+          id: r.id,
+          code: r.code,
+          name: r.name,
+          count: matched.length,
+          sets: matched.reduce((a, l) => a + (l.workSetsCount || 0), 0)
+        };
+      });
+      const totalSplitCount = splitCounts.reduce((a, s) => a + s.count, 0);
+      const minSplitCount = splitCounts.length ? Math.min(...splitCounts.map(s => s.count)) : 0;
+      const maxSplitCount = splitCounts.length ? Math.max(...splitCounts.map(s => s.count)) : 0;
+
+      const balanceHtml = splitCounts.map(s => {
+        const pct = totalSplitCount > 0 ? Math.round((s.count / totalSplitCount) * 100) : 0;
+        const isLow = totalSplitCount >= 4 && s.count === minSplitCount && (maxSplitCount - minSplitCount) >= 2;
+        return `
+          <div class="balance-row">
+            <div class="balance-top">
+              <span><strong>${escapeHtml(s.code)}</strong> · ${escapeHtml(s.name)}</span>
+              <span style="color:var(--text-dim); font-variant-numeric:tabular-nums;">${s.count}회 (${pct}%) · 본 ${s.sets}세트</span>
+            </div>
+            <div class="balance-track">
+              <div class="balance-fill ${isLow ? 'low' : ''}" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const cardioLogs = periodLogs.filter(h => h.cardio && h.cardio.stages && h.cardio.stages.length);
+      const cardioBuckets = buildWeeklyBuckets(analyticsPeriod, cardioLogs, l => l.cardio?.summary?.totalMin || 0);
+      const totalCardioMin = cardioLogs.reduce((a, l) => a + (l.cardio.summary?.totalMin || 0), 0);
+      const totalCardioKm = Number(cardioLogs.reduce((a, l) => a + (l.cardio.summary?.totalKm || 0), 0).toFixed(1));
+
+      let cardioIntensityText = '유산소 기록이 쌓이면 경사·속도 변화가 표시됩니다.';
+      let cardioPeakInc = 0, cardioPeakSpd = 0;
+      if (cardioLogs.length) {
+        const sums = cardioLogs.map(l => summarizeCardio(l.cardio.stages));
+        cardioPeakInc = Math.max(...sums.map(s => s.incMax));
+        cardioPeakSpd = Math.max(...sums.map(s => s.spdMax));
+        const firstS = sums[0];
+        const lastS = sums[sums.length - 1];
+        cardioIntensityText = cardioLogs.length === 1
+          ? `최근 세션 평균 경사 ${lastS.avgIncline} · 평균 속도 ${lastS.avgSpeed} km/h (최고 경사 ${cardioPeakInc} · 속도 ${cardioPeakSpd.toFixed(1)})`
+          : `평균 경사 ${firstS.avgIncline} → ${lastS.avgIncline} · 평균 속도 ${firstS.avgSpeed} → ${lastS.avgSpeed} km/h (기간 최고 경사 ${cardioPeakInc} · 속도 ${cardioPeakSpd.toFixed(1)})`;
+      }
+
+      const reportText = showReportPreview ? buildAiCoachingReport(aiReportPeriod) : '';
+
+      return `
+        <div class="seg-bar">
+          <button class="seg-btn ${analyticsPeriod === '4w' ? 'active' : ''}" onclick="setAnalyticsPeriod('4w')">최근 4주</button>
+          <button class="seg-btn ${analyticsPeriod === '12w' ? 'active' : ''}" onclick="setAnalyticsPeriod('12w')">최근 12주</button>
+          <button class="seg-btn ${analyticsPeriod === 'all' ? 'active' : ''}" onclick="setAnalyticsPeriod('all')">전체 기간</button>
+        </div>
+
+        <div class="section-card">
+          <div class="section-title">
+            <span class="section-title-left" style="color:var(--sky);">${icon('trend')}<span>종목별 성장 추이</span></span>
+            <span style="font-size:11px; color:var(--text-muted);">워밍업 제외 · ${exSeries.length}회</span>
+          </div>
+          <div class="form-group">
+            <select class="select-input" onchange="setAnalyticsExercise(this.value)">
+              ${ordered.map(name => `
+                <option value="${escapeHtml(name)}" ${name === analyticsExercise ? 'selected' : ''}>
+                  ${escapeHtml(name)}${recordedSet.has(name) ? '' : ' (기록 없음)'}
+                </option>
+              `).join('')}
+            </select>
+          </div>
+          <div class="seg-bar compact">
+            <button class="seg-btn ${analyticsMetric === 'maxWeight' ? 'active' : ''}" onclick="setAnalyticsMetric('maxWeight')">최고 중량</button>
+            <button class="seg-btn ${analyticsMetric === 'est1rm' ? 'active' : ''}" onclick="setAnalyticsMetric('est1rm')">추정 1RM</button>
+            <button class="seg-btn ${analyticsMetric === 'volume' ? 'active' : ''}" onclick="setAnalyticsMetric('volume')">종목 볼륨</button>
+          </div>
+          ${growthSummaryHtml}
+          ${buildSvgLineChart(exSeries, analyticsMetric, '#38BDF8', metricMeta.unit)}
+        </div>
+
+        <div class="section-card">
+          <div class="section-title">
+            <span class="section-title-left" style="color:#FCD34D;">${icon('award')}<span>개인 최고 기록 (PR 보드)</span></span>
+            <span style="font-size:11px; color:var(--text-muted);">전체 누적 기준</span>
+          </div>
+          <div class="pr-grid-main">
+            ${mainPrCards}
+          </div>
+          ${otherPrList.length ? `
+            <details>
+              <summary style="font-size:12.5px; color:var(--sky); cursor:pointer; font-weight:600; padding:4px 0;">
+                나머지 종목 PR 전체 보기 (${otherPrList.length}종목)
+              </summary>
+              <div style="margin-top:6px;">
+                ${otherPrList.map(r => `
+                  <div class="pr-list-row">
+                    <div style="min-width:0;">
+                      <div style="font-weight:700; color:var(--text);">${escapeHtml(r.name)}</div>
+                      <div style="font-size:11px; color:var(--text-muted);">1RM ${r.max1RM}kg · 단일 최고 볼륨 ${r.maxSessionVol.toLocaleString()}kg</div>
+                    </div>
+                    <div style="text-align:right; flex-shrink:0;">
+                      <div style="font-weight:800; color:var(--sky); font-variant-numeric:tabular-nums;">${r.maxWeight}kg × ${r.maxWeightReps}</div>
+                      <div style="font-size:11px; color:var(--text-muted);">${r.maxWeightDate}</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </details>
+          ` : ''}
+        </div>
+
+        <div class="section-card">
+          <div class="section-title">
+            <span class="section-title-left">${icon('bar')}<span>주간 볼륨 및 4분할 균형</span></span>
+            <span style="font-size:11px; color:var(--text-muted);">순수 본 세트 기준</span>
+          </div>
+          <div class="live-stats" style="margin-bottom:8px;">
+            <div class="stat-pill">
+              <div class="stat-label">기간 총 볼륨</div>
+              <div class="stat-val sky" style="font-size:14px;">${totalPeriodVol.toLocaleString()}<span style="font-size:10.5px;color:var(--text-dim)"> kg</span></div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-label">주평균 볼륨</div>
+              <div class="stat-val" style="font-size:14px;">${avgWeeklyVol.toLocaleString()}<span style="font-size:10.5px;color:var(--text-dim)"> kg</span></div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-label">총 본 세트</div>
+              <div class="stat-val" style="font-size:14px;">${totalPeriodSets}세트</div>
+            </div>
+          </div>
+          ${buildSvgBarChart(volBuckets, '#38BDF8', '볼륨(kg)')}
+          <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+            <div style="font-size:12.5px; font-weight:700; color:var(--text-dim); margin-bottom:10px;">
+              4분할 수행 비중 (${totalSplitCount}회)
+            </div>
+            ${balanceHtml}
+          </div>
+        </div>
+
+        <div class="section-card" style="border-color:var(--mint-border);">
+          <div class="section-title">
+            <span class="section-title-left" style="color:var(--mint);">${icon('activity')}<span>유산소 강도 성장 추세</span></span>
+            <span style="font-size:11px; color:var(--text-muted);">${cardioLogs.length}회 수행</span>
+          </div>
+          <div class="live-stats" style="margin-bottom:8px;">
+            <div class="stat-pill">
+              <div class="stat-label">총 유산소</div>
+              <div class="stat-val mint">${totalCardioMin}분</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-label">누적 거리</div>
+              <div class="stat-val">${totalCardioKm}<span style="font-size:11px;color:var(--text-dim)"> km</span></div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-label">최고 강도</div>
+              <div class="stat-val mint" style="font-size:13.5px;">${cardioLogs.length ? `경사${cardioPeakInc} · ${cardioPeakSpd.toFixed(1)}` : '-'}</div>
+            </div>
+          </div>
+          <div style="font-size:12px; color:#A7F3D0; background:var(--mint-dim); border:1px solid var(--mint-border); border-radius:10px; padding:8px 10px; margin-bottom:6px;">
+            ${escapeHtml(cardioIntensityText)}
+          </div>
+          ${buildSvgBarChart(cardioBuckets, '#10B981', '시간(분)')}
+        </div>
+
+        <div class="section-card">
+          <div class="section-title">
+            <span class="section-title-left" style="color:var(--sky);">${icon('copy')}<span>AI 코칭용 리포트 복사</span></span>
+          </div>
+          <p style="font-size:12.5px; color:var(--text-dim); margin:0 0 10px;">
+            선택한 기간의 출석, 4분할 균형, 종목별 증량 추세, 유산소 강도, 일지 메모를 AI 채팅창에 바로 붙여넣을 수 있는 요약 텍스트로 복사합니다.
+          </p>
+          <div class="seg-bar compact">
+            <button class="seg-btn ${aiReportPeriod === '2w' ? 'active' : ''}" onclick="setAiReportPeriod('2w')">최근 2주</button>
+            <button class="seg-btn ${aiReportPeriod === '4w' ? 'active' : ''}" onclick="setAiReportPeriod('4w')">최근 4주</button>
+            <button class="seg-btn ${aiReportPeriod === 'all' ? 'active' : ''}" onclick="setAiReportPeriod('all')">전체 기간</button>
+          </div>
+          <div class="row-flex">
+            <button class="btn btn-primary" style="flex:2;" onclick="copyAiCoachingReport()">
+              ${icon('copy')}<span>코칭 리포트 복사</span>
+            </button>
+            <button class="btn btn-secondary" style="flex:1;" onclick="toggleReportPreview()">
+              ${showReportPreview ? '미리보기 닫기' : '미리보기'}
+            </button>
+          </div>
+          ${showReportPreview ? `<div class="report-preview">${escapeHtml(reportText)}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function setAnalyticsPeriod(p) {
+      analyticsPeriod = p;
+      render();
+    }
+
+    function setAnalyticsMetric(m) {
+      analyticsMetric = m;
+      render();
+    }
+
+    function setAnalyticsExercise(name) {
+      analyticsExercise = name;
+      render();
+    }
+
+    function setAiReportPeriod(p) {
+      aiReportPeriod = p;
+      render();
+    }
+
+    function toggleReportPreview() {
+      showReportPreview = !showReportPreview;
+      render();
+    }
+
+    function buildAiCoachingReport(periodKey) {
+      const labelMap = { '2w': '최근 2주', '4w': '최근 4주', 'all': '전체 기간' };
+      const logs = filterHistoryByPeriod(periodKey);
+      const todayStr = toDateStr(new Date());
+      if (!logs.length) {
+        return `[운동 분석 리포트 | ${labelMap[periodKey]} | 기준일: ${todayStr}]\n선택한 기간에 저장된 운동 기록이 없습니다.`;
+      }
+
+      const days = new Set(logs.map(l => l.date)).size;
+      const weightLogs = logs.filter(l => l.hasWeight);
+      const cardioLogs = logs.filter(l => l.cardio && l.cardio.stages && l.cardio.stages.length);
+      const totalSets = weightLogs.reduce((a, l) => a + (l.workSetsCount || 0), 0);
+      const totalVol = weightLogs.reduce((a, l) => a + (l.pureVolume || 0), 0);
+      const totalCardioMin = cardioLogs.reduce((a, l) => a + (l.cardio.summary?.totalMin || 0), 0);
+      const totalCardioKm = cardioLogs.reduce((a, l) => a + (l.cardio.summary?.totalKm || 0), 0).toFixed(1);
+      const condLogs = logs.filter(l => l.condition);
+      const avgCond = condLogs.length
+        ? (condLogs.reduce((a, l) => a + l.condition, 0) / condLogs.length).toFixed(1)
+        : '-';
+
+      const splitLines = state.routines.map(r => {
+        const cnt = weightLogs.filter(l => l.routineId === r.id).length;
+        const sets = weightLogs.filter(l => l.routineId === r.id).reduce((a, l) => a + (l.workSetsCount || 0), 0);
+        return `- ${r.code} (${r.name}): ${cnt}회, 순수 본 ${sets}세트`;
+      }).join('\n');
+
+      const exNames = [];
+      logs.forEach(l => (l.exercises || []).forEach(e => { if (!exNames.includes(e.name)) exNames.push(e.name); }));
+      const exLines = exNames.map(name => {
+        const s = getExerciseSeries(name, logs);
+        if (!s.length) return '';
+        const f = s[0], last = s[s.length - 1];
+        const peak1RM = Math.max(...s.map(p => p.est1rm));
+        return `- ${name} (${s.length}회): 최고중량 ${f.maxWeight}kg -> ${last.maxWeight}kg | 추정1RM 최고 ${peak1RM}kg | 최근 볼륨 ${last.volume.toLocaleString()}kg`;
+      }).filter(Boolean).join('\n');
+
+      let cardioSection = '- 수행 기록 없음';
+      if (cardioLogs.length) {
+        const sums = cardioLogs.map(l => summarizeCardio(l.cardio.stages));
+        const peakInc = Math.max(...sums.map(s => s.incMax));
+        const peakSpd = Math.max(...sums.map(s => s.spdMax));
+        cardioSection = `- 총 ${cardioLogs.length}회, 누적 ${totalCardioMin}분 (약 ${totalCardioKm}km)\n- 평균 강도 추이: 경사 ${sums[0].avgIncline} -> ${sums[sums.length - 1].avgIncline}, 속도 ${sums[0].avgSpeed} -> ${sums[sums.length - 1].avgSpeed} km/h\n- 기간 최고 강도: 경사 ${peakInc}, 속도 ${peakSpd.toFixed(1)} km/h`;
+      }
+
+      const tagCounts = {};
+      logs.forEach(l => (l.tags || []).forEach(t => { tagCounts[t] = (tagCounts[t] || 0) + 1; }));
+      const tagSummary = Object.entries(tagCounts)
+        .map(([tid, cnt]) => {
+          const meta = BODY_STATUS_TAGS.find(x => x.id === tid);
+          return meta ? `${meta.label}(${cnt})` : '';
+        })
+        .filter(Boolean)
+        .join(', ');
+
+      const recentNotes = [...logs].reverse()
+        .filter(l => l.journal)
+        .slice(0, 8)
+        .map(l => `- [${l.date} ${l.routineLabel}] ${l.journal}`)
+        .join('\n');
+
+      const lines = [
+        `# 운동 데이터 요약 리포트 (${labelMap[periodKey]} · 기준일 ${todayStr})`,
+        ``,
+        `## 1. 핵심 요약`,
+        `- 기간: ${logs[0].date} ~ ${logs[logs.length - 1].date}`,
+        `- 출석 일수: ${days}일 (총 세션 ${logs.length}건 · 웨이트 ${weightLogs.length}회 · 유산소 ${cardioLogs.length}회)`,
+        `- 순수 본 운동 합계: ${totalSets}세트 / 총 볼륨 ${totalVol.toLocaleString()}kg`,
+        `- 평균 컨디션: ${avgCond} / 5.0`,
+        tagSummary ? `- 컨디션·부위 태그 빈도: ${tagSummary}` : null,
+        ``,
+        `## 2. 4분할 수행 균형`,
+        splitLines,
+        ``,
+        `## 3. 종목별 성장 추이 (워밍업 제외)`,
+        exLines || '- 기록 없음',
+        ``,
+        `## 4. 인클라인 유산소 추이`,
+        cardioSection,
+        recentNotes ? `\n## 5. 최근 운동 일지 메모\n${recentNotes}` : null,
+        ``,
+        `위 데이터를 바탕으로 (1) 점진적 과부하 및 정체 구간 진단, (2) 4분할 볼륨 밸런스 피드백, (3) 다음 2주 증량 및 유산소 강도 조정 제안을 정리해 주세요.`
+      ];
+      return lines.filter(line => line !== null).join('\n');
+    }
+
+    function copyAiCoachingReport() {
+      const text = buildAiCoachingReport(aiReportPeriod);
+      copyTextToClipboard(text, 'AI 코칭용 리포트가 클립보드에 복사되었습니다');
+    }
+
+    /* ============================================================
+       TAB 4: ROUTINE EDITOR TAB
     ============================================================ */
     function renderEditorTab() {
       const r = state.routines.find(x => x.id === editorRoutineId) || state.routines[0];
@@ -2858,9 +3990,9 @@
           <div class="row-flex" style="justify-content:space-between; margin-bottom:8px;">
             <strong style="font-size:14.5px; color:var(--sky);">${idx + 1}. ${escapeHtml(ex.name)}${ex.altName ? ` / ${escapeHtml(ex.altName)}` : ''}</strong>
             <div class="row-flex" style="gap:4px;">
-              <button class="icon-sm-btn" onclick="moveExercise('${r.id}', ${idx}, -1)">↑</button>
-              <button class="icon-sm-btn" onclick="moveExercise('${r.id}', ${idx}, 1)">↓</button>
-              <button class="icon-sm-btn" style="color:var(--rose);" onclick="deleteExercise('${r.id}', '${ex.id}')">✕</button>
+              <button class="icon-sm-btn" onclick="moveExercise('${r.id}', ${idx}, -1)" aria-label="위로 이동">${icon('up')}</button>
+              <button class="icon-sm-btn" onclick="moveExercise('${r.id}', ${idx}, 1)" aria-label="아래로 이동">${icon('down')}</button>
+              <button class="icon-sm-btn danger" onclick="deleteExercise('${r.id}', '${ex.id}')" aria-label="종목 삭제">${icon('close')}</button>
             </div>
           </div>
 
@@ -2873,9 +4005,9 @@
               <label class="form-label">택1 대체 종목명 (선택)</label>
               <input class="text-input" placeholder="없으면 비워두기" value="${escapeHtml(ex.altName || '')}" onchange="updateExAltName('${r.id}', '${ex.id}', this.value)" />
             </div>
-            <div style="width:92px;">
+            <div style="width:94px;">
               <label class="form-label">원암 종목</label>
-              <button class="btn btn-secondary" style="min-height:42px; font-size:12.5px; ${ex.oneArm ? 'border-color:var(--sky);color:var(--sky);' : ''}"
+              <button class="btn btn-secondary" style="min-height:42px; font-size:12px; ${ex.oneArm ? 'border-color:var(--sky);color:var(--sky);' : ''}"
                 onclick="toggleExOneArm('${r.id}', '${ex.id}')">${ex.oneArm ? 'ON (25초)' : 'OFF'}</button>
             </div>
           </div>
@@ -2884,8 +4016,8 @@
             <input class="text-input" value="${escapeHtml(ex.cue || '')}" onchange="updateExField('${r.id}', '${ex.id}', 'cue', this.value)" />
           </div>
 
-          <div class="form-label" style="margin-top:10px;">세트 구성 (${ex.sets.length}세트)</div>
-          ${ex.sets.map((s, si) => `
+          <div class="form-label" style="margin-top:10px;">세트 구성 (${ex.sets.length}세트 · 구분 / kg / 회)</div>
+          ${ex.sets.map(s => `
             <div class="editor-set-row">
               <select class="select-input" style="padding:7px 6px; font-size:12px;" onchange="updateEditorSet('${r.id}', '${ex.id}', '${s.id}', 'type', this.value)">
                 <option value="warmup" ${s.type === 'warmup' ? 'selected' : ''}>워밍업</option>
@@ -2897,10 +4029,10 @@
                 onchange="updateEditorSet('${r.id}', '${ex.id}', '${s.id}', 'weight', Number(this.value))" placeholder="kg" />
               <input class="text-input" style="padding:7px 8px; text-align:center;" type="number" value="${s.reps}"
                 onchange="updateEditorSet('${r.id}', '${ex.id}', '${s.id}', 'reps', Number(this.value))" placeholder="회" />
-              <button class="icon-sm-btn" style="color:var(--rose);" onclick="deleteEditorSet('${r.id}', '${ex.id}', '${s.id}')">−</button>
+              <button class="icon-sm-btn danger" onclick="deleteEditorSet('${r.id}', '${ex.id}', '${s.id}')" aria-label="세트 삭제">−</button>
             </div>
           `).join('')}
-          <button class="btn btn-secondary" style="min-height:36px; font-size:12.5px; margin-top:4px;" onclick="addEditorSet('${r.id}', '${ex.id}')">+ 세트 추가</button>
+          <button class="btn btn-secondary" style="min-height:36px; font-size:12.5px; margin-top:4px;" onclick="addEditorSet('${r.id}', '${ex.id}')">${icon('plus')}<span>세트 추가</span></button>
         </div>
       `).join('');
 
@@ -2913,14 +4045,14 @@
             <input class="text-input" value="${escapeHtml(r.name)}" onchange="updateRoutineMeta('${r.id}', 'name', this.value)" />
           </div>
           <div class="form-group" style="margin-bottom:0;">
-            <label class="form-label">상단 주의 배너 (예: 내전근 회복기 안내 · 비우면 숨김)</label>
-            <input class="text-input" placeholder="비워두면 배너가 표시되지 않습니다" value="${escapeHtml(r.notice || '')}" onchange="updateRoutineMeta('${r.id}', 'notice', this.value)" />
+            <label class="form-label">상단 주의 배너 (비우면 숨김)</label>
+            <input class="text-input" placeholder="예: 내전근 회복기 주의사항" value="${escapeHtml(r.notice || '')}" onchange="updateRoutineMeta('${r.id}', 'notice', this.value)" />
           </div>
         </div>
 
         ${exListHtml}
 
-        <button class="btn btn-primary" onclick="addNewExercise('${r.id}')">+ 새 종목 추가하기</button>
+        <button class="btn btn-primary" onclick="addNewExercise('${r.id}')">${icon('plus')}<span>새 종목 추가하기</span></button>
       `;
     }
 
@@ -3041,13 +4173,541 @@
     }
 
     /* ============================================================
-       TAB 4: SETTINGS & JSON BACKUP/RESTORE
+       TAB 5: SETTINGS TAB (AI Auto-Patch + Backup/Restore + Cardio Defaults)
     ============================================================ */
+    function buildAiRoutinePromptText() {
+      const currentSnapshot = {
+        schema: 'workout_patch_v1',
+        routines: state.routines.map(r => ({
+          id: r.id,
+          code: r.code,
+          name: r.name,
+          notice: r.notice || '',
+          exercises: r.exercises.map(ex => {
+            const out = {
+              id: ex.id,
+              name: ex.name,
+              cue: ex.cue || '',
+              oneArm: Boolean(ex.oneArm),
+              sets: ex.sets.map(s => ({ type: s.type, weight: s.weight, reps: s.reps }))
+            };
+            if (ex.altName) {
+              out.altName = ex.altName;
+              out.altSets = (ex.altSets || []).map(s => ({ type: s.type, weight: s.weight, reps: s.reps }));
+            }
+            return out;
+          })
+        })),
+        cardio: {
+          default: state.cardioDefault,
+          stages: (Array.isArray(state.cardioStageTemplate) && state.cardioStageTemplate.length)
+            ? state.cardioStageTemplate
+            : [state.cardioDefault]
+        }
+      };
+
+      return [
+        '아래는 내 4분할 운동 트래커의 현재 최신 루틴 및 유산소 설정(JSON)입니다.',
+        '맨 아래 [수정 요청]에 맞춰 업데이트된 JSON만 출력해 주세요.',
+        '',
+        '[출력 규칙 - 반드시 준수]',
+        '1. 최상위 객체는 반드시 { "schema": "workout_patch_v1", "mode": "patch" 또는 "replace_all", ... } 형태로 작성할 것.',
+        '2. 일부 루틴이나 유산소만 바꿀 때는 "mode": "patch"로 지정하고, 변경된 루틴만 "routines" 배열에 담을 것 (유산소만 변경 시 "routines" 생략 가능).',
+        '3. 4분할 전체 구조를 개편할 때만 "mode": "replace_all"로 지정하고 전체 루틴을 담을 것.',
+        '4. 통계·성장 그래프가 끊기지 않도록 기존 루틴 id("r1"~"r4")를 유지하고, 종목 교체 목적이 아니라면 기존 종목명(name)을 절대 바꾸지 말 것.',
+        '5. 세트 type은 "warmup", "intro", "main", "backoff" 중 하나만 사용할 것.',
+        '6. 유산소 수정 시 "cardio": { "default": {"incline": 숫자, "speed": 숫자, "minutes": 숫자}, "stages": [...] } 형식을 사용할 것.',
+        '7. 과거 기록(history) 키는 절대 포함하지 말고, 유효한 JSON 코드 블록만 출력할 것.',
+        '',
+        '[현재 내 최신 루틴 및 유산소 JSON]',
+        '```json',
+        JSON.stringify(currentSnapshot, null, 2),
+        '```',
+        '',
+        '[수정 요청]',
+        '(여기에 원하는 변경 사항을 적어주세요. 예: 루틴 2 하체에 이너타이 머신 3세트 추가하고 유산소 기본 구간을 13/5.0 10분 -> 13.5/5.5 10분 -> 14/6.0 10분으로 바꿔줘)'
+      ].join('\n');
+    }
+
+    function copyAiRoutinePrompt() {
+      const prompt = buildAiRoutinePromptText();
+      copyTextToClipboard(prompt, 'AI 수정 요청 프롬프트가 복사되었습니다');
+    }
+
+    function extractJsonLenient(rawText) {
+      const text = String(rawText || '').trim();
+      if (!text) throw new Error('붙여넣은 내용이 비어 있습니다.');
+
+      const fenceRegex = /```(?:json)?\s*([\s\S]*?)```/gi;
+      let m;
+      while ((m = fenceRegex.exec(text)) !== null) {
+        const candidate = m[1].trim();
+        try { return JSON.parse(candidate); } catch (e) {}
+      }
+
+      try { return JSON.parse(text); } catch (e) {}
+
+      const firstObj = text.indexOf('{');
+      const lastObj = text.lastIndexOf('}');
+      if (firstObj !== -1 && lastObj > firstObj) {
+        try { return JSON.parse(text.slice(firstObj, lastObj + 1)); } catch (e) {}
+      }
+      const firstArr = text.indexOf('[');
+      const lastArr = text.lastIndexOf(']');
+      if (firstArr !== -1 && lastArr > firstArr) {
+        try { return JSON.parse(text.slice(firstArr, lastArr + 1)); } catch (e) {}
+      }
+
+      throw new Error('유효한 JSON 구조를 찾지 못했습니다. AI가 출력한 JSON 블록이 누락되지 않았는지 확인해 주세요.');
+    }
+
+    function sanitizeSetList(sets, prefix) {
+      const validTypes = new Set(['warmup', 'intro', 'main', 'backoff']);
+      if (!Array.isArray(sets) || !sets.length) {
+        return [{ id: uid(prefix), type: 'main', weight: 20, reps: 12 }];
+      }
+      return sets.map(s => ({
+        id: (s && typeof s.id === 'string' && s.id.trim()) ? s.id.trim() : uid(prefix),
+        type: validTypes.has(s?.type) ? s.type : 'main',
+        weight: Math.max(0, Number(s?.weight) || 0),
+        reps: Math.max(1, Number(s?.reps) || 10)
+      }));
+    }
+
+    function sanitizeRoutineObj(raw, fallbackIdx) {
+      if (!raw || typeof raw !== 'object') throw new Error('루틴 형식이 올바르지 않습니다.');
+      if (!Array.isArray(raw.exercises)) {
+        throw new Error(`루틴(${raw.name || raw.id || fallbackIdx + 1})에 exercises 배열이 없습니다.`);
+      }
+      const cleanId = (typeof raw.id === 'string' && raw.id.trim()) ? raw.id.trim() : `r_${Date.now()}_${fallbackIdx}`;
+      const cleanCode = (typeof raw.code === 'string' && raw.code.trim()) ? raw.code.trim() : `루틴 ${fallbackIdx + 1}`;
+      const cleanName = (typeof raw.name === 'string' && raw.name.trim()) ? raw.name.trim() : cleanCode;
+      const cleanExercises = raw.exercises.map((ex, ei) => {
+        if (!ex || typeof ex !== 'object' || !ex.name) {
+          throw new Error(`${cleanName}의 ${ei + 1}번째 종목에 이름(name)이 없습니다.`);
+        }
+        const res = {
+          id: (typeof ex.id === 'string' && ex.id.trim()) ? ex.id.trim() : uid(`${cleanId}_e`),
+          name: String(ex.name).trim(),
+          cue: String(ex.cue || '').trim(),
+          oneArm: Boolean(ex.oneArm),
+          sets: sanitizeSetList(ex.sets, 's')
+        };
+        if (ex.altName && String(ex.altName).trim()) {
+          res.altName = String(ex.altName).trim();
+          res.activeAlt = Boolean(ex.activeAlt);
+          res.altSets = Array.isArray(ex.altSets) && ex.altSets.length
+            ? sanitizeSetList(ex.altSets, 'as')
+            : res.sets.map(s => ({ id: uid('as'), type: s.type, weight: s.weight, reps: s.reps }));
+        }
+        return res;
+      });
+
+      return {
+        id: cleanId,
+        code: cleanCode,
+        name: cleanName,
+        notice: String(raw.notice || '').trim(),
+        exercises: cleanExercises
+      };
+    }
+
+    function sanitizeCardioObj(rawCardio) {
+      if (!rawCardio || typeof rawCardio !== 'object') return null;
+      let def = null;
+      let stages = null;
+
+      if (rawCardio.default && typeof rawCardio.default === 'object') {
+        def = {
+          incline: Math.max(0, Number(rawCardio.default.incline) || 0),
+          speed: Math.max(0, Number(rawCardio.default.speed) || 0),
+          minutes: Math.max(1, Number(rawCardio.default.minutes) || 10)
+        };
+      } else if ('incline' in rawCardio || 'speed' in rawCardio) {
+        def = {
+          incline: Math.max(0, Number(rawCardio.incline) || 0),
+          speed: Math.max(0, Number(rawCardio.speed) || 0),
+          minutes: Math.max(1, Number(rawCardio.minutes) || 10)
+        };
+      }
+
+      if (Array.isArray(rawCardio.stages) && rawCardio.stages.length) {
+        stages = rawCardio.stages.map(st => ({
+          incline: Math.max(0, Number(st?.incline) || 0),
+          speed: Math.max(0, Number(st?.speed) || 0),
+          minutes: Math.max(1, Number(st?.minutes) || 10)
+        }));
+        if (!def) def = { ...stages[0] };
+      }
+
+      if (!def && !stages) return null;
+      return { default: def, stages };
+    }
+
+    function findMatchingRoutine(inc) {
+      return state.routines.find(r => r.id === inc.id)
+        || state.routines.find(r => r.code === inc.code)
+        || state.routines.find(r => r.name === inc.name)
+        || null;
+    }
+
+    function buildPatchDiff(mode, routinesPayload, cardioPayload) {
+      const diffLines = [];
+      const warnings = [];
+
+      if (routinesPayload && routinesPayload.length) {
+        if (mode === 'replace_all') {
+          diffLines.push({ cls: 'diff-mod', text: `전체 분할 루틴 교체: 기존 ${state.routines.length}개 -> 신규 ${routinesPayload.length}개` });
+          routinesPayload.forEach(r => {
+            diffLines.push({ cls: '', text: `· ${r.code} ${r.name} (${r.exercises.length}종목)` });
+          });
+        } else {
+          routinesPayload.forEach(inc => {
+            const existing = findMatchingRoutine(inc);
+            if (!existing) {
+              diffLines.push({ cls: 'diff-add', text: `+ 새 루틴 추가: ${inc.code} ${inc.name} (${inc.exercises.length}종목)` });
+              return;
+            }
+            diffLines.push({ cls: 'diff-mod', text: `~ ${existing.code} (${existing.name}) 수정` });
+            const oldByName = new Map(existing.exercises.map(e => [e.name, e]));
+            const newByName = new Map(inc.exercises.map(e => [e.name, e]));
+            const oldById = new Map(existing.exercises.map(e => [e.id, e]));
+
+            inc.exercises.forEach(ne => {
+              const matchedById = oldById.get(ne.id);
+              if (matchedById && matchedById.name !== ne.name && !oldByName.has(ne.name)) {
+                warnings.push(`종목명 변경 감지 (${existing.code}): "${matchedById.name}" -> "${ne.name}". 종목명이 바뀌면 분석 탭의 기존 성장 그래프와 분리됩니다.`);
+              }
+              const oe = oldByName.get(ne.name);
+              if (!oe) {
+                diffLines.push({ cls: 'diff-add', text: `  + 종목 추가: ${ne.name} (${ne.sets.length}세트)` });
+              } else {
+                const oldMaxW = Math.max(...oe.sets.map(s => Number(s.weight) || 0), 0);
+                const newMaxW = Math.max(...ne.sets.map(s => Number(s.weight) || 0), 0);
+                if (oe.sets.length !== ne.sets.length || oldMaxW !== newMaxW) {
+                  diffLines.push({ cls: 'diff-mod', text: `  ~ ${ne.name}: ${oe.sets.length}세트(최고 ${oldMaxW}kg) -> ${ne.sets.length}세트(최고 ${newMaxW}kg)` });
+                } else if ((oe.cue || '') !== (ne.cue || '')) {
+                  diffLines.push({ cls: 'diff-mod', text: `  ~ ${ne.name}: 큐잉 메모 업데이트` });
+                }
+              }
+            });
+
+            existing.exercises.forEach(oe => {
+              if (!newByName.has(oe.name)) {
+                diffLines.push({ cls: 'diff-rem', text: `  - 종목 제외: ${oe.name}` });
+              }
+            });
+
+            if ((existing.notice || '') !== (inc.notice || '')) {
+              diffLines.push({ cls: 'diff-mod', text: `  ~ 상단 주의 배너 변경` });
+            }
+          });
+        }
+      }
+
+      if (cardioPayload) {
+        if (cardioPayload.default) {
+          const d = cardioPayload.default;
+          const oldD = state.cardioDefault;
+          diffLines.push({
+            cls: 'diff-add',
+            text: `~ 유산소 기본 시작값: 경사 ${oldD.incline}·속도 ${oldD.speed}·${oldD.minutes}분 -> 경사 ${d.incline}·속도 ${d.speed}·${d.minutes}분`
+          });
+        }
+        if (cardioPayload.stages && cardioPayload.stages.length) {
+          const sum = summarizeCardio(cardioPayload.stages);
+          diffLines.push({
+            cls: 'diff-add',
+            text: `~ 유산소 기본 구간 템플릿: ${sum.headline}`
+          });
+        }
+      }
+
+      if (!diffLines.length) {
+        diffLines.push({ cls: '', text: '기존 설정과 동일한 내용입니다.' });
+      }
+      return { diffLines, warnings };
+    }
+
+    function parseAndPreviewAiPatch() {
+      const ta = document.getElementById('ai-patch-textarea');
+      if (ta) aiPatchInput = ta.value;
+      aiPatchError = '';
+      aiPatchPreview = null;
+
+      try {
+        const parsed = extractJsonLenient(aiPatchInput);
+
+        if (parsed && typeof parsed === 'object' && 'history' in parsed) {
+          delete parsed.history;
+        }
+
+        let rawRoutines = null;
+        let rawCardio = null;
+        let mode = 'patch';
+        let detectedReason = '';
+
+        if (Array.isArray(parsed)) {
+          rawRoutines = parsed;
+          if (parsed.length < state.routines.length) {
+            mode = 'patch';
+            detectedReason = `루틴 ${parsed.length}개 배열 감지 -> 기존 분할 보호를 위해 부분 수정(Patch)으로 자동 판별`;
+          } else {
+            mode = 'replace_all';
+            detectedReason = `루틴 ${parsed.length}개 전체 배열 감지 -> 전체 교체(Replace All)로 자동 판별`;
+          }
+        } else if (parsed && typeof parsed === 'object') {
+          if (Array.isArray(parsed.exercises) && !parsed.routines) {
+            rawRoutines = [parsed];
+            mode = 'patch';
+            detectedReason = '단일 루틴 객체 감지 -> 부분 수정(Patch)으로 자동 판별';
+          } else {
+            if (Array.isArray(parsed.routines)) rawRoutines = parsed.routines;
+            if (parsed.cardio) rawCardio = parsed.cardio;
+            else if (!rawRoutines && ('incline' in parsed || 'speed' in parsed || Array.isArray(parsed.stages))) {
+              rawCardio = parsed;
+            }
+
+            if (parsed.mode === 'replace_all') {
+              mode = 'replace_all';
+              detectedReason = '명시적 mode: "replace_all" 감지 -> 전체 루틴 교체';
+            } else if (parsed.mode === 'patch') {
+              mode = 'patch';
+              detectedReason = '명시적 mode: "patch" 감지 -> 해당 항목만 부분 수정';
+            } else if (rawRoutines && rawRoutines.length) {
+              if (rawRoutines.length < state.routines.length) {
+                mode = 'patch';
+                detectedReason = `mode 미지정 · 루틴 ${rawRoutines.length}개 감지 -> 부분 수정(Patch)으로 안전 판별`;
+              } else {
+                mode = 'patch';
+                detectedReason = `mode 미지정 · 루틴 ${rawRoutines.length}개 감지 -> ID 기준 안전 병합(Patch) 판별`;
+              }
+            } else if (rawCardio) {
+              mode = 'cardio_only';
+              detectedReason = '유산소 설정 전용 JSON 감지 -> 유산소 설정만 업데이트';
+            }
+          }
+        } else {
+          throw new Error('JSON 객체 또는 배열 형식이어야 합니다.');
+        }
+
+        const routinesPayload = rawRoutines ? rawRoutines.map((r, i) => sanitizeRoutineObj(r, i)) : null;
+        const cardioPayload = rawCardio ? sanitizeCardioObj(rawCardio) : null;
+
+        if ((!routinesPayload || !routinesPayload.length) && !cardioPayload) {
+          throw new Error('적용할 routines 또는 cardio 데이터가 포함되어 있지 않습니다.');
+        }
+
+        const { diffLines, warnings } = buildPatchDiff(mode, routinesPayload, cardioPayload);
+        aiPatchPreview = {
+          mode,
+          detectedReason,
+          routinesPayload,
+          cardioPayload,
+          diffLines,
+          warnings
+        };
+      } catch (err) {
+        aiPatchError = err.message || 'JSON 파싱 중 오류가 발생했습니다.';
+      }
+      render();
+    }
+
+    function switchPreviewMode(nextMode) {
+      if (!aiPatchPreview || !aiPatchPreview.routinesPayload) return;
+      aiPatchPreview.mode = nextMode;
+      const { diffLines, warnings } = buildPatchDiff(nextMode, aiPatchPreview.routinesPayload, aiPatchPreview.cardioPayload);
+      aiPatchPreview.diffLines = diffLines;
+      aiPatchPreview.warnings = warnings;
+      render();
+    }
+
+    function pruneStaleSessionRefs() {
+      const validSetIds = new Set();
+      state.routines.forEach(r => {
+        r.exercises.forEach(ex => {
+          (ex.sets || []).forEach(s => validSetIds.add(s.id));
+          (ex.altSets || []).forEach(s => validSetIds.add(s.id));
+        });
+      });
+      Object.keys(state.activeSession.checks || {}).forEach(id => {
+        if (!validSetIds.has(id)) delete state.activeSession.checks[id];
+      });
+      Object.keys(state.activeSession.overrides || {}).forEach(id => {
+        if (!validSetIds.has(id)) delete state.activeSession.overrides[id];
+      });
+    }
+
+    function applyAiPatch() {
+      if (!aiPatchPreview) return;
+
+      state.lastAiUndoSnapshot = {
+        savedAt: new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }),
+        routines: JSON.parse(JSON.stringify(state.routines)),
+        cardioDefault: JSON.parse(JSON.stringify(state.cardioDefault)),
+        cardioStageTemplate: state.cardioStageTemplate ? JSON.parse(JSON.stringify(state.cardioStageTemplate)) : null
+      };
+
+      const { mode, routinesPayload, cardioPayload } = aiPatchPreview;
+
+      if (routinesPayload && routinesPayload.length) {
+        if (mode === 'replace_all') {
+          state.routines = routinesPayload;
+        } else {
+          routinesPayload.forEach(inc => {
+            const existing = findMatchingRoutine(inc);
+            if (existing) {
+              const idx = state.routines.findIndex(r => r.id === existing.id);
+              inc.id = existing.id;
+              state.routines[idx] = inc;
+            } else {
+              state.routines.push(inc);
+            }
+          });
+        }
+        pruneStaleSessionRefs();
+        if (state.activeSession.selectedId !== 'cardio' && !state.routines.some(r => r.id === state.activeSession.selectedId)) {
+          state.activeSession.selectedId = state.routines[0]?.id || 'r1';
+        }
+        if (!state.routines.some(r => r.id === editorRoutineId)) {
+          editorRoutineId = state.routines[0]?.id || 'r1';
+        }
+      }
+
+      if (cardioPayload) {
+        if (cardioPayload.default) {
+          state.cardioDefault = { ...cardioPayload.default };
+        }
+        if (cardioPayload.stages && cardioPayload.stages.length) {
+          state.cardioStageTemplate = cardioPayload.stages.map(s => ({ ...s }));
+        }
+        state.activeSession.cardioStages = getInitialCardioStages();
+      }
+
+      saveState();
+      aiPatchInput = '';
+      aiPatchPreview = null;
+      aiPatchError = '';
+      render();
+      showToast('AI 수정 사항이 안전하게 적용되었습니다 (달력 기록 유지됨)');
+    }
+
+    function undoLastAiPatch() {
+      if (!state.lastAiUndoSnapshot) return;
+      if (!confirm('직전 AI 루틴·유산소 수정 전 상태로 되돌릴까요?')) return;
+      const snap = state.lastAiUndoSnapshot;
+      state.routines = snap.routines;
+      state.cardioDefault = snap.cardioDefault;
+      state.cardioStageTemplate = snap.cardioStageTemplate || null;
+      state.activeSession.cardioStages = getInitialCardioStages();
+      state.lastAiUndoSnapshot = null;
+      pruneStaleSessionRefs();
+      saveState();
+      render();
+      showToast('직전 루틴 및 유산소 상태로 복구되었습니다');
+    }
+
+    function clearAiPatchBox() {
+      aiPatchInput = '';
+      aiPatchPreview = null;
+      aiPatchError = '';
+      render();
+    }
+
     function renderSettingsTab() {
       const d = state.cardioDefault;
+      const tmpl = Array.isArray(state.cardioStageTemplate) && state.cardioStageTemplate.length
+        ? summarizeCardio(state.cardioStageTemplate)
+        : null;
+
+      let previewHtml = '';
+      if (aiPatchPreview) {
+        const p = aiPatchPreview;
+        const badgeCls = p.mode === 'replace_all' ? 'replace' : p.mode === 'cardio_only' ? 'cardio' : '';
+        const badgeTxt = p.mode === 'replace_all' ? '전체 루틴 교체' : p.mode === 'cardio_only' ? '유산소 전용 수정' : '부분 수정 (Patch)';
+        previewHtml = `
+          <div class="diff-box">
+            <div class="row-flex" style="justify-content:space-between; margin-bottom:6px;">
+              <span class="diff-badge ${badgeCls}">${badgeTxt}</span>
+              <span style="font-size:11px; color:var(--text-muted);">달력 기록 격리 보호됨</span>
+            </div>
+            <div style="font-size:11.5px; color:var(--text-dim); margin-bottom:8px;">${escapeHtml(p.detectedReason)}</div>
+            ${p.routinesPayload && p.routinesPayload.length ? `
+              <div class="seg-bar compact" style="margin-bottom:8px;">
+                <button class="seg-btn ${p.mode === 'patch' ? 'active' : ''}" onclick="switchPreviewMode('patch')">부분 수정 (Patch)</button>
+                <button class="seg-btn ${p.mode === 'replace_all' ? 'active' : ''}" onclick="switchPreviewMode('replace_all')">전체 교체 (Replace)</button>
+              </div>
+            ` : ''}
+            <div>
+              ${p.diffLines.map(l => `<div class="diff-line ${l.cls}">${escapeHtml(l.text)}</div>`).join('')}
+            </div>
+            ${p.warnings.length ? `
+              <div class="diff-warn">
+                ${p.warnings.map(w => `<div>주의: ${escapeHtml(w)}</div>`).join('')}
+              </div>
+            ` : ''}
+            <div class="row-flex" style="margin-top:10px;">
+              <button class="btn btn-secondary" style="flex:1; min-height:40px;" onclick="clearAiPatchBox()">취소</button>
+              <button class="btn btn-primary" style="flex:2; min-height:40px;" onclick="applyAiPatch()">이대로 적용하기</button>
+            </div>
+          </div>
+        `;
+      }
+
       return `
+        <div class="section-card" style="border-color:var(--sky-border);">
+          <div class="section-title">
+            <span class="section-title-left" style="color:var(--sky);">${icon('code')}<span>AI 루틴 · 유산소 자동 수정</span></span>
+          </div>
+          <p style="font-size:12.5px; color:var(--text-dim); margin:0 0 10px; line-height:1.55;">
+            1) 아래 버튼으로 현재 루틴·유산소 프롬프트를 복사해 AI에게 수정을 요청하세요.<br/>
+            2) AI가 만든 JSON 결과를 붙여넣고 검증하면 부분 수정/전체 교체를 자동 판별해 반영합니다.
+          </p>
+          <button class="btn btn-sky-soft" style="margin-bottom:10px;" onclick="copyAiRoutinePrompt()">
+            ${icon('copy')}<span>AI 수정 요청 프롬프트 복사</span>
+          </button>
+          <div class="form-group" style="margin-bottom:8px;">
+            <label class="form-label">AI 출력 결과 붙여넣기 (설명 글이 섞여 있어도 자동 추출)</label>
+            <textarea id="ai-patch-textarea" class="textarea-input code-textarea"
+              placeholder='{"schema":"workout_patch_v1","mode":"patch", ...}'
+              oninput="aiPatchInput = this.value">${escapeHtml(aiPatchInput)}</textarea>
+          </div>
+          <div class="row-flex">
+            <button class="btn btn-primary" style="flex:2; min-height:42px;" onclick="parseAndPreviewAiPatch()">검증 및 미리보기</button>
+            <button class="btn btn-secondary" style="flex:1; min-height:42px;" onclick="clearAiPatchBox()">비우기</button>
+          </div>
+          ${aiPatchError ? `<div class="error-box">${escapeHtml(aiPatchError)}</div>` : ''}
+          ${previewHtml}
+          ${state.lastAiUndoSnapshot ? `
+            <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border);">
+              <button class="btn btn-secondary" onclick="undoLastAiPatch()">
+                ${icon('undo')}<span>직전 상태로 되돌리기 (${escapeHtml(state.lastAiUndoSnapshot.savedAt)} 백업)</span>
+              </button>
+            </div>
+          ` : ''}
+        </div>
+
         <div class="section-card">
-          <div class="section-title">🏃 기본 인클라인 유산소 시작값</div>
+          <div class="section-title">
+            <span class="section-title-left">${icon('download')}<span>데이터 백업 및 복원 (JSON)</span></span>
+          </div>
+          <p style="font-size:12.5px; color:var(--text-dim); margin:0 0 12px;">
+            모든 운동 루틴과 일지는 서버가 아닌 <strong>내 폰 브라우저에만 저장</strong>됩니다.
+            기기 변경이나 브라우저 데이터 삭제에 대비해 월 1회 JSON 백업을 권장합니다.
+          </p>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button class="btn btn-primary" onclick="exportBackup()">${icon('download')}<span>JSON 파일로 전체 백업 다운로드</span></button>
+            <label class="btn btn-secondary" style="cursor:pointer;">
+              ${icon('upload')}<span>JSON 백업 파일 불러오기 (복원)</span>
+              <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackup(event)" />
+            </label>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-title">
+            <span class="section-title-left" style="color:var(--mint);">${icon('activity')}<span>기본 인클라인 유산소 시작값</span></span>
+          </div>
           <div class="stage-grid">
             <div class="stage-field">
               <label>기본 경사</label>
@@ -3062,40 +4722,35 @@
               <input class="text-input" style="text-align:center;" type="number" value="${d.minutes}" onchange="updateCardioDefault('minutes', this.value)" />
             </div>
           </div>
+          ${tmpl ? `
+            <div style="margin-top:10px; padding:9px 10px; border-radius:10px; background:var(--mint-dim); border:1px solid var(--mint-border); display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div style="font-size:12px; color:#A7F3D0;">
+                <strong>적용 중인 기본 구간 템플릿</strong><br/>${escapeHtml(tmpl.headline)}
+              </div>
+              <button class="chip-btn" onclick="resetCardioTemplate()">해제</button>
+            </div>
+          ` : ''}
         </div>
 
         <div class="section-card">
-          <div class="section-title">💾 데이터 백업 & 복원 (JSON)</div>
-          <p style="font-size:12.5px; color:var(--text-dim); margin:0 0 12px;">
-            모든 운동 루틴과 일지는 서버가 아닌 <strong>내 폰 브라우저에만 저장</strong>됩니다.
-            기기 변경이나 브라우저 캐시 삭제에 대비해 월 1회 JSON 백업을 권장합니다.
-          </p>
-          <div style="display:flex; flex-direction:column; gap:8px;">
-            <button class="btn btn-primary" onclick="exportBackup()">JSON 파일로 전체 백업 다운로드</button>
-            <label class="btn btn-secondary" style="cursor:pointer;">
-              JSON 백업 파일 불러오기 (복원)
-              <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackup(event)" />
-            </label>
+          <div class="section-title">
+            <span class="section-title-left">${icon('sliders')}<span>세션 및 초기화 관리</span></span>
           </div>
-        </div>
-
-        <div class="section-card">
-          <div class="section-title">🧹 세션 및 초기화 관리</div>
           <div style="display:flex; flex-direction:column; gap:8px;">
             <button class="btn btn-secondary" onclick="resetCurrentChecks()">현재 체크된 세트만 초기화</button>
             <button class="btn btn-danger" onclick="resetDefaultRoutinesOnly()">4분할 루틴만 초기 세팅으로 되돌리기</button>
           </div>
           <div style="font-size:11.5px; color:var(--text-muted); margin-top:8px;">
-            ※ 루틴을 초기 세팅으로 되돌려도 이미 저장된 달력 운동 일지는 삭제되지 않습니다.
+            루틴을 초기 세팅으로 되돌려도 이미 저장된 달력 운동 일지와 분석 데이터는 유지됩니다.
           </div>
         </div>
 
         <div class="section-card" style="background:var(--surface-2);">
-          <div class="section-title" style="font-size:13.5px;">📱 갤럭시 S25+ 실전 팁</div>
+          <div class="section-title" style="font-size:13.5px;">갤럭시 S25+ 사용 안내</div>
           <ul style="margin:0; padding-left:18px; font-size:12.5px; color:var(--text-dim); line-height:1.65;">
             <li>크롬 또는 삼성 인터넷에서 <strong>[홈 화면에 추가]</strong>로 설치하면 주소창 없는 앱처럼 실행됩니다.</li>
-            <li>처음 설치한 브라우저 아이콘 하나로만 계속 접속해야 기록이 분산되지 않습니다.</li>
-            <li>갤럭시 <strong>엣지 패널</strong>에 아이콘을 고정해 두면 음악 앱과 1초 만에 오갈 수 있습니다.</li>
+            <li>처음 설치한 브라우저와 갤럭시 기본 브라우저를 하나로 통일해야 기록이 분리되지 않습니다.</li>
+            <li>상단 <strong>화면 유지</strong> 버튼을 켜면 세트 간 휴식 중 화면이 꺼지지 않습니다.</li>
           </ul>
         </div>
       `;
@@ -3107,10 +4762,18 @@
       showToast('기본 유산소 설정이 저장되었습니다');
     }
 
+    function resetCardioTemplate() {
+      state.cardioStageTemplate = null;
+      state.activeSession.cardioStages = getInitialCardioStages();
+      saveState();
+      render();
+      showToast('다구간 기본 템플릿이 해제되었습니다');
+    }
+
     function exportBackup() {
       const payload = {
         exportedAt: new Date().toISOString(),
-        version: 2,
+        version: 3,
         data: state
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -3136,10 +4799,13 @@
           if (!restored || !Array.isArray(restored.routines)) {
             throw new Error('Invalid format');
           }
+          if (!restored.cardioDefault) restored.cardioDefault = { incline: 13, speed: 5.0, minutes: 10 };
+          if (!('cardioStageTemplate' in restored)) restored.cardioStageTemplate = null;
+          if (!('lastAiUndoSnapshot' in restored)) restored.lastAiUndoSnapshot = null;
           state = restored;
           saveState();
           render();
-          showToast('백업 데이터가 성공적으로 복원되었습니다!');
+          showToast('백업 데이터가 성공적으로 복원되었습니다');
         } catch (e) {
           showToast('올바른 백업 JSON 파일이 아닙니다');
         }
